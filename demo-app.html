@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeriSuite — Clinical EHR &amp; LIS Operating System</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS (Exact match with VeriLis.Client) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- FontAwesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
+    <!-- REAL APP CSS: Stitch / InmunoOS Theme Stylesheet -->
+    <link href="css/inmuno-theme.css" rel="stylesheet" />
+
+    <!-- Clases específicas de los componentes Razor de VeriSuite (ClinicAgenda, ClinicConsultation, ClinicBilling, WaitingTv, Portal) -->
+    <style>
+        :root {
+            --bs-primary: #00A499;
+            --greenPalex: #00A499;
+        }
+        .text-emerald { color: #05B292 !important; }
+        .bg-emerald { background-color: #05B292 !important; }
+        .bg-emerald-subtle { background-color: rgba(5, 178, 146, 0.12) !important; color: #05B292 !important; }
+        .border-emerald { border-color: #05B292 !important; }
+        .btn-emerald {
+            background-color: #05B292;
+            color: #ffffff;
+            border: 1px solid #05B292;
+            transition: all 0.2s ease;
+        }
+        .btn-emerald:hover {
+            background-color: #04967A;
+            color: #ffffff;
+            border-color: #04967A;
+            box-shadow: 0 4px 12px rgba(5, 178, 146, 0.3);
+        }
+        .btn-white {
+            background-color: #ffffff;
+            color: #0F172A;
+            border: 1px solid #E2E8F0;
+        }
+        .btn-white:hover {
+            background-color: #F8FAFC;
+        }
+
+        /* ============================================================================
+           SISTEMA DE BADGES Y TABLAS DE ALTO CONTRASTE (CORRECCIÓN LISTADOS VERISUITE)
+           Garantiza que todos los badges (-subtle, light, dark, estados) y tablas
+           se vean con colores nítidos y bordes definidos en todos los navegadores.
+           ============================================================================ */
+        .badge {
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            padding: 0.38em 0.72em;
+            line-height: 1.2;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .badge.bg-success-subtle, .bg-success-subtle {
+            background-color: #DCFCE7 !important;
+            color: #15803D !important;
+            border: 1px solid #86EFAC !important;
+        }
+        .badge.bg-emerald-subtle, .badge.bg-teal-subtle, .bg-emerald-subtle, .bg-teal-subtle {
+            background-color: #E6F9F3 !important;
+            color: #047857 !important;
+            border: 1px solid #6EE7B7 !important;
+        }
+        .badge.bg-primary-subtle, .bg-primary-subtle {
+            background-color: #DBEAFE !important;
+            color: #1D4ED8 !important;
+            border: 1px solid #93C5FD !important;
+        }
+        .badge.bg-info-subtle, .bg-info-subtle {
+            background-color: #E0F2FE !important;
+            color: #0369A1 !important;
+            border: 1px solid #7DD3FC !important;
+        }
+        .badge.bg-warning-subtle, .bg-warning-subtle {
+            background-color: #FEF3C7 !important;
+            color: #B45309 !important;
+            border: 1px solid #FCD34D !important;
+        }
+        .badge.bg-danger-subtle, .bg-danger-subtle {
+            background-color: #FEE2E2 !important;
+            color: #B91C1C !important;
+            border: 1px solid #FCA5A5 !important;
+        }
+        .badge.bg-secondary-subtle, .bg-secondary-subtle {
+            background-color: #F1F5F9 !important;
+            color: #334155 !important;
+            border: 1px solid #CBD5E1 !important;
+        }
+        .badge.bg-pink-subtle {
+            background-color: #FCE7F3 !important;
+            color: #BE185D !important;
+            border: 1px solid #F9A8D4 !important;
+        }
+        .badge.bg-purple-subtle {
+            background-color: #F3E8FF !important;
+            color: #6D28D9 !important;
+            border: 1px solid #D8B4FE !important;
+        }
+        .badge.bg-light {
+            background-color: #F8FAFC !important;
+            color: #1E293B !important;
+            border: 1px solid #CBD5E1 !important;
+        }
+        .badge.bg-white {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            border: 1px solid #CBD5E1 !important;
+        }
+        .badge.bg-dark {
+            background-color: #0F172A !important;
+            color: #FFFFFF !important;
+            border: 1px solid #1E293B !important;
+        }
+        .badge.bg-warning {
+            background-color: #F59E0B !important;
+            color: #0F172A !important;
+            border: 1px solid #D97706 !important;
+            font-weight: 700 !important;
+        }
+        .badge.bg-info {
+            background-color: #06B6D4 !important;
+            color: #0F172A !important;
+            border: 1px solid #0891B2 !important;
+            font-weight: 700 !important;
+        }
+        .badge.bg-success {
+            background-color: #10B981 !important;
+            color: #FFFFFF !important;
+        }
+        .badge.bg-emerald {
+            background-color: #05B292 !important;
+            color: #FFFFFF !important;
+        }
+        .badge.bg-danger {
+            background-color: #EF4444 !important;
+            color: #FFFFFF !important;
+        }
+        .badge.bg-primary {
+            background-color: #2563EB !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Estilos de Tablas y Listados Clínicos (PatientsDirectory, Worklist, Billing, Catalog) */
+        .table {
+            margin-bottom: 0;
+            border-color: #E2E8F0;
+        }
+        .table > thead > tr > th {
+            background-color: #F8FAFC !important;
+            color: #475569 !important;
+            font-size: 0.72rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.04em !important;
+            padding: 12px 14px !important;
+            border-bottom: 2px solid #E2E8F0 !important;
+            white-space: nowrap;
+        }
+        .table > tbody > tr > td {
+            padding: 12px 14px !important;
+            vertical-align: middle !important;
+            color: #1E293B;
+            font-size: 0.83rem;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .table-hover > tbody > tr:hover > * {
+            background-color: #F0FDFA !important;
+            --bs-table-bg-state: #F0FDFA !important;
+        }
+
+        /* Tarjetas KPI con borde izquierdo de color */
+        .kpi-card-primary { border-left: 4px solid #2563EB !important; }
+        .kpi-card-emerald { border-left: 4px solid #05B292 !important; }
+        .kpi-card-success { border-left: 4px solid #10B981 !important; }
+        .kpi-card-warning { border-left: 4px solid #F59E0B !important; }
+        .kpi-card-danger  { border-left: 4px solid #EF4444 !important; }
+        .kpi-card-purple  { border-left: 4px solid #8B5CF6 !important; }
+        .kpi-card-info    { border-left: 4px solid #06B6D4 !important; }
+        /* Segmented Control de ClinicAgenda.razor */
+        .segmented-pill-container {
+            display: inline-flex;
+            background: #F1F5F9;
+            padding: 4px;
+            border-radius: 50px;
+            border: 1px solid #E2E8F0;
+            gap: 2px;
+        }
+        .nav-pill-btn {
+            border: none;
+            background: transparent;
+            color: #64748B;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-pill-btn:hover {
+            color: #0F172A;
+            background: rgba(255,255,255,0.6);
+        }
+        .nav-pill-btn.active {
+            background: #FFFFFF;
+            color: #05B292;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+        .nav-pill-btn.active-warning {
+            background: #FFFBEB;
+            color: #B45309;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.15);
+        }
+        .nav-pill-btn.active-info {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
+        }
+        /* Rejilla Multi-Box de ClinicAgenda.razor */
+        .agenda-grid-table th, .agenda-grid-table td {
+            vertical-align: top;
+            border-color: #E2E8F0;
+        }
+        .agenda-slot-cell {
+            min-height: 78px;
+            padding: 6px !important;
+            transition: background-color 0.15s ease;
+            position: relative;
+        }
+        .agenda-slot-cell:hover {
+            background-color: rgba(5, 178, 146, 0.04);
+        }
+        .agenda-appt-card {
+            border-radius: 10px;
+            padding: 8px 10px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-left-width: 4px;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .agenda-appt-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+        }
+        .avatar-patient {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #05B292 0%, #0284C7 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .hover-shadow {
+            transition: all 0.2s ease;
+        }
+        .hover-shadow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08) !important;
+        }
+        @keyframes flash-panic-bg {
+            0%, 100% { background-color: #FEF2F2; }
+            50% { background-color: #FECACA; }
+        }
+        .row-panic-alert {
+            animation: flash-panic-bg 1.4s infinite;
+        }
+        /* Monitor TV Sala de Espera (ClinicWaitingTv.razor) */
+        .tv-waiting-wrapper {
+            background: linear-gradient(135deg, #070D1E 0%, #0F172A 100%);
+            color: #F8FAFC;
+            min-height: calc(100vh - 92px);
+            padding: 24px;
+        }
+        .tv-hero-call-card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 2px solid rgba(0, 229, 192, 0.35);
+            border-left: 10px solid #00E5C0;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+        @keyframes tv-flash {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 229, 192, 0.6); }
+            50% { box-shadow: 0 0 0 18px rgba(0, 229, 192, 0); }
+        }
+        .tv-flash-active {
+            animation: tv-flash 1.2s ease-out 3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="inmuno-layout-root">
+    <!-- ========================================================================= -->
+    <!-- SIDEBAR PROFESIONAL VERISUITE CON AUTO-EXPANSIÓN POR HOVER (64px -> 250px) -->
+    <!-- (Estructura y clases 100% idénticas a src/VeriLis.Client/Shared/VeriLisLayout.razor) -->
+    <!-- ========================================================================= -->
+    <div class="inmuno-sidebar-wrapper">
+        <aside class="inmuno-sidebar">
+            <!-- Brand Header Corporativo -->
+            <div class="inmuno-brand-container">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="inmuno-brand-logo-icon">
+                        <i class="fa-solid fa-flask-vial"></i>
+                    </div>
+                    <div class="inmuno-brand-text overflow-hidden">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="inmuno-brand-title">Veri<span style="color: #00E5C0;">Suite</span></span>
+                            <span class="inmuno-brand-badge">Multi-Centro</span>
+                        </div>
+                        <div class="inmuno-brand-tagline text-truncate">
+                            Suite Clínica &amp; Diagnóstico
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core & Filiación -->
+            <div class="inmuno-nav-section-label">Core &amp; Filiación</div>
+            <nav class="inmuno-nav-menu" style="flex-grow: 0;">
+                <a href="javascript:void(0)" onclick="navigateModule('patients')" id="side-patients" class="inmuno-nav-item" title="Ficha de Pacientes / Mascotas y Tutores">
+                    <div class="inmuno-nav-icon">
+                        <i id="sidePatientsIcon" class="fa-solid fa-hospital-user"></i>
+                    </div>
+                    <div class="inmuno-nav-text">
+                        <span id="sidePatientsTitle" class="inmuno-nav-title">Ficha Pacientes</span>
+                        <span id="sidePatientsSub" class="inmuno-nav-subtitle">Historial Clínico &amp; Pacientes</span>
+                    </div>
+                    <div class="inmuno-active-indicator"></div>
+                </a>
+            </nav>
+
+            <!-- Módulo Clínica (EHR) -->
+            <div id="sidebarClinicGroup">
+                <div class="inmuno-nav-section-label mt-1">Módulo Clínica (EHR)</div>
+                <nav class="inmuno-nav-menu" style="flex-grow: 0;">
+                    <a href="javascript:void(0)" onclick="navigateModule('agenda')" id="side-agenda" class="inmuno-nav-item" title="Agenda Inteligente Multi-Box">
+                        <div class="inmuno-nav-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div class="inmuno-nav-text">
+                            <span class="inmuno-nav-title">Agenda Inteligente</span>
+                            <span class="inmuno-nav-subtitle">Salas, Boxes &amp; Rescate</span>
+                        </div>
+                        <div class="inmuno-active-indicator"></div>
+                    </a>
+
+                    <a href="javascript:void(0)" onclick="navigateModule('consultation')" id="side-consultation" class="inmuno-nav-item" title="Estación de Consulta Médica HCE & e-Receta">
+                        <div class="inmuno-nav-icon">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <div class="inmuno-nav-text">
+                            <span class="inmuno-nav-title">Consulta Médica HCE</span>
+                            <span class="inmuno-nav-subtitle">SOAP, e-Receta &amp; Firma</span>
+                        </div>
+                        <div class="inmuno-active-indicator"></div>
+                    </a>
+
+                    <a href="javascript:void(0)" onclick="navigateModule('billing')" id="side-billing" class="inmuno-nav-item" title="Facturación y Cobros en Mostrador">
+                        <div class="inmuno-nav-icon">
+                            <i class="fa-solid fa-cash-register"></i>
+                        </div>
+                        <div class="inmuno-nav-text">
+                            <span class="inmuno-nav-title">Facturación &amp; TPV</span>
+                            <span class="inmuno-nav-subtitle">Cobros, Tickets &amp; Mutuas</span>
+                        </div>
+                        <div class="inmuno-active-indicator"></div>
+                    </a>
+
+                    <a href="javascript:void(0)" onclick="navigateModule('portal')" id="side-portal" class="inmuno-nav-item" title="Portal del Paciente & Longevidad">
+                        <div class="inmuno-nav-icon">
+                            <i class="fa-solid fa-heart-pulse" style="color: #05B292;"></i>
+                        </div>
+                        <div class="inmuno-nav-text">
+                            <span class="inmuno-nav-title">Portal Paciente</span>
+                            <span class="inmuno-nav-subtitle">Resultados &amp; Longevidad</span>
+                        </div>
+                        <div class="inmuno-active-indicator"></div>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Módulo Laboratorio (LIS) -->
+            <div id="sidebarLabGroup">
+                <div class="inmuno-nav-section-label mt-1">Módulo Laboratorio (LIS)</div>
+                <nav class="inmuno-nav-menu" style="flex-grow: 0;">
+                    <a href="javascript:void(0)" onclick="navigateModule('worklist')" id="side-worklist" class="inmuno-nav-item" title="Worklist de Muestras">
+                        <div class="inmuno-nav-icon">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <div class="inmuno-nav-text">
+                            <span class="inmuno-nav-title">Worklist</span>
+                            <span class="inmuno-nav-subtitle">Lista de Trabajo &amp; Muestras</span>
+                        </div>
+                        <div class="inmuno-active-indicator"></div>
+                    </a>
+
+                    <a href="javascript:void(0)" onclick="navigateModule('order-entry')" id="side-order-entry" class="inmuno-nav-item" title="Nueva Muestra (F10)">
+                        <div class="inmuno-nav-icon">
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </div>
+                        <div class="inmuno-nav-text">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="inmuno-nav-title">Nueva Muestra</span>
+                                <span class="inmuno-kbd-chip">F10</span>
+                            </div>
+                            <span class="inmuno-nav-subtitle">Recepción &amp; Admisión</span>
+                        </div>
+                        <div class="inmuno-active-indicator"></div>
+                    </a>
+
+                    <a href="javascript:void(0)" onclick="navigateModule('results')" id="side-results" class="inmuno-nav-item" title="Modo Foco Analítico">
+                        <div class="inmuno-nav-icon">
+                            <i class="fa-solid fa-vial-virus"></i>
+                        </div>
+                        <div class="inmuno-nav-text">
+                            <span class="inmuno-nav-title">Resultados</span>
+                            <span class="inmuno-nav-subtitle">Modo Foco Analítico</span>
+                        </div>
+                        <div class="inmuno-active-indicator"></div>
+                    </a>
+
+                    <a href="javascript:void(0)" onclick="navigateModule('catalog')" id="side-catalog" class="inmuno-nav-item" title="Configuración Catálogo LIS">
+                        <div class="inmuno-nav-icon">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <div class="inmuno-nav-text">
+                            <span class="inmuno-nav-title">Catálogo LIS</span>
+                            <span class="inmuno-nav-subtitle">Perfiles, Pruebas y Rangos</span>
+                        </div>
+                        <div class="inmuno-active-indicator"></div>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Configuración & Pantallas Auxiliares -->
+            <div class="inmuno-nav-section-label mt-1">Configuración &amp; Kioscos</div>
+            <nav class="inmuno-nav-menu">
+                <a href="javascript:void(0)" onclick="navigateModule('kiosk')" id="side-kiosk" class="inmuno-nav-item" title="Tótem Táctil de Auto Check-In">
+                    <div class="inmuno-nav-icon">
+                        <i class="fa-solid fa-tablet-screen-button"></i>
+                    </div>
+                    <div class="inmuno-nav-text">
+                        <span class="inmuno-nav-title">Tótem Auto Check-In</span>
+                        <span class="inmuno-nav-subtitle">Kiosco Recepción Turnos</span>
+                    </div>
+                    <div class="inmuno-active-indicator"></div>
+                </a>
+
+                <a href="javascript:void(0)" onclick="navigateModule('tv')" id="side-tv" class="inmuno-nav-item" title="Monitor TV Sala de Espera">
+                    <div class="inmuno-nav-icon">
+                        <i class="fa-solid fa-tv"></i>
+                    </div>
+                    <div class="inmuno-nav-text">
+                        <span class="inmuno-nav-title">Monitor TV Espera</span>
+                        <span class="inmuno-nav-subtitle">Llamadas con Voz en Vivo</span>
+                    </div>
+                    <div class="inmuno-active-indicator"></div>
+                </a>
+
+                <a href="javascript:void(0)" onclick="navigateModule('settings')" id="side-settings" class="inmuno-nav-item" title="Ajustes de Centro, Personal, Boxes y Módulos">
+                    <div class="inmuno-nav-icon">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+                    <div class="inmuno-nav-text">
+                        <span class="inmuno-nav-title">Ajustes Centro</span>
+                        <span class="inmuno-nav-subtitle">Personal, Boxes &amp; Módulos</span>
+                    </div>
+                    <div class="inmuno-active-indicator"></div>
+                </a>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="inmuno-sidebar-footer">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <div class="d-flex align-items-center gap-2 overflow-hidden">
+                        <div id="sideAvatar" class="inmuno-user-avatar-sm flex-shrink-0">CL</div>
+                        <div class="inmuno-user-info-sidebar overflow-hidden">
+                            <div id="sideUserName" class="inmuno-user-name-sidebar text-truncate">Dra. Carmen López</div>
+                            <div id="sideUserRole" class="inmuno-user-role-sidebar text-truncate">Facultativo Especialista</div>
+                        </div>
+                    </div>
+                    <a href="index.html" class="btn btn-link text-muted p-1 hover-white inmuno-logout-btn" title="Volver a la Web de Marketing">
+                        <i class="fa-solid fa-arrow-right-from-bracket" style="font-size: 0.85rem; color: #94A3B8;"></i>
+                    </a>
+                </div>
+                <div class="inmuno-footer-security-text d-flex align-items-center justify-content-between pt-1 border-top border-white border-opacity-10">
+                    <span>Auditoría Inmutable</span>
+                    <span class="badge bg-dark text-info border border-info border-opacity-25" style="font-size: 0.6rem;">ISO 15189</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MAIN VIEW AREA CON TOPBAR IDÉNTICA A VeriLisLayout.razor                  -->
+    <!-- ========================================================================= -->
+    <div class="inmuno-main-container">
+        <header class="inmuno-topbar">
+            <!-- Buscador Global Clínico -->
+            <div class="inmuno-search-box">
+                <i class="fa-solid fa-magnifying-glass text-muted small"></i>
+                <input id="globalSearchInput" type="text"
+                       placeholder="Buscar pacientes, ID, diagnósticos, muestras..."
+                       onkeydown="if(event.key==='Enter') handleGlobalSearch(this.value)" />
+                <span class="inmuno-kbd-badge">⌘K</span>
+            </div>
+
+            <!-- Controles Superiores: Selector de Sector Demo, Centro Clínico, Alertas y Perfil -->
+            <div class="d-flex align-items-center gap-2">
+                <a href="index.html" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1 d-none d-md-inline-flex align-items-center gap-1" style="font-size: 0.7rem;">
+                    <i class="fa-solid fa-globe text-emerald"></i>
+                    <span>Web Marketing</span>
+                </a>
+
+                <!-- Selector Rápido de Centro / Sector (5 Tenants Reales) -->
+                <div class="dropdown">
+                    <button class="inmuno-center-selector dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i id="topTenantIcon" class="fa-solid fa-hospital-user text-emerald"></i>
+                        <span id="topTenantName">Centro 1: Madrid (Longevidad &amp; Biohacking)</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 mt-1" style="min-width: 330px;">
+                        <li><h6 class="dropdown-header text-uppercase small fw-bold" style="font-size: 0.65rem; color: #05B292;">Cambiar Centro Clínico (5 Tenants Demo)</h6></li>
+                        <li>
+                            <button class="dropdown-item small py-2 d-flex align-items-center justify-content-between" onclick="switchTenant('madrid')">
+                                <span><i class="fa-solid fa-hospital-user text-emerald me-2"></i>Centro 1: Madrid (Longevidad &amp; Clínica)</span>
+                                <span class="badge bg-emerald-subtle">Clínica + Lab</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item small py-2 d-flex align-items-center justify-content-between" onclick="switchTenant('inlab')">
+                                <span><i class="fa-solid fa-flask-vial text-primary me-2"></i>Centro 4: InLab Central (6.622 Tests)</span>
+                                <span class="badge bg-primary-subtle text-primary">Solo LIS</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item small py-2 d-flex align-items-center justify-content-between" onclick="switchTenant('vet')">
+                                <span><i class="fa-solid fa-paw text-warning me-2"></i>Centro 5: Hosp. Veterinario San Antón</span>
+                                <span class="badge bg-warning-subtle text-warning-emphasis">Veterinaria</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item small py-2 d-flex align-items-center justify-content-between" onclick="switchTenant('valencia')">
+                                <span><i class="fa-solid fa-venus-mars text-danger me-2"></i>Centro 3: Valencia (Fertilidad &amp; Repr.)</span>
+                                <span class="badge bg-danger-subtle text-danger">Fertilidad</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item small py-2 d-flex align-items-center justify-content-between" onclick="switchTenant('barcelona')">
+                                <span><i class="fa-solid fa-person-running text-info me-2"></i>Centro 2: Barcelona (CAR Deporte)</span>
+                                <span class="badge bg-info-subtle text-info-emphasis">Deporte</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Badge de Sector y Módulos Activos -->
+                <span id="topSectorBadge" class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-2 py-1 d-none d-xl-inline-block" style="font-size: 0.7rem;">
+                    <i class="fa-solid fa-user-doctor me-1"></i>Humana &bull; Clínica + Laboratorio
+                </span>
+
+                <!-- Notification Bell -->
+                <div class="inmuno-notification-bell" onclick="navigateModule('worklist')" title="2 Muestras Urgentes STAT en Worklist">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="inmuno-notification-dot"></span>
+                </div>
+
+                <!-- Botón Ajustes Centro -->
+                <button class="inmuno-topbar-btn" onclick="navigateModule('settings')" title="Ajustes de Centro, Personal, Boxes y Módulos">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+
+                <!-- User Profile Chip -->
+                <div class="inmuno-user-chip border-start ps-3">
+                    <div id="topUserAvatar" class="inmuno-user-avatar">CL</div>
+                    <div class="d-none d-sm-block">
+                        <div id="topUserName" class="inmuno-user-name">Dra. Carmen López Ruiz</div>
+                        <div id="topUserRole" class="inmuno-user-role">Facultativo Especialista</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENEDOR DINÁMICO DE PÁGINAS CON SCROLL NATURAL -->
+        <div class="inmuno-content-scrollable">
+            <main id="appMainBody" class="inmuno-page-body">
+                <!-- Renderizado dinámicamente por js/demo-app.js con el HTML real de cada módulo Razor -->
+            </main>
+        </div>
+
+        <!-- BARRA STATUS FOOTER FIJA -->
+        <footer class="inmuno-status-footer">
+            <div class="inmuno-status-item">
+                <span style="color: #05B292; font-size: 8px;">●</span>
+                <span>Entorno Demo Interactivo VeriSuite: <code id="footerRouteCode">/clinic/agenda</code></span>
+            </div>
+            <div class="inmuno-status-item text-muted d-none d-md-flex">
+                <span id="footerSectorStatus">Suite VeriLIS (Sector Clínico Humano): Operativo</span>
+            </div>
+            <div class="inmuno-status-item">
+                <span>Auditoría Inmutable ENS &bull; 21 CFR Part 11 &bull; ISO 15189</span>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<!-- CONTENEDOR DE MODALES INTERACTIVOS -->
+<div id="modalRoot"></div>
+
+<!-- TOAST FLOTANTE -->
+<div id="appToast" class="position-fixed bottom-0 end-0 m-4 p-3 rounded-4 shadow-lg bg-dark text-white border border-success d-none align-items-center gap-3" style="z-index: 1090; max-width: 440px;">
+    <i class="fa-solid fa-circle-check text-emerald fs-4"></i>
+    <div id="appToastMsg" class="small fw-semibold">Operación realizada con éxito.</div>
+</div>
+
+<!-- Bootstrap 5.3 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Motor Completo de Módulos de VeriSuite -->
+<script src="js/demo-app.js"></script>
+</body>
+</html>

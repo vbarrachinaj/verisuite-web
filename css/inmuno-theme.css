@@ -1,0 +1,1057 @@
+/* ============================================================================
+   INMUNO OS / VERILIS - STITCH THEME STYLESHEET
+   Matching Stitch Project 1836376589801750954 / Screen 215ac4a7b7b94d75ae39bd78bf6f256b
+   ============================================================================ */
+
+:root {
+    --inmuno-teal: #05B292;
+    --inmuno-teal-hover: #04967A;
+    --inmuno-teal-light: #E6F9F3;
+    --inmuno-teal-border: #A3E9D4;
+    --inmuno-teal-glow: rgba(5, 178, 146, 0.35);
+
+    --inmuno-cyan-badge: #ECFEFF;
+    --inmuno-cyan-text: #0891B2;
+    --inmuno-cyan-border: #CFFAFE;
+
+    --inmuno-allele-bg: #004D5A;
+    --inmuno-allele-tag: #5EEAD4;
+
+    --inmuno-sidebar-bg: #070D1E;
+    --inmuno-sidebar-active: rgba(5, 178, 146, 0.14);
+    --inmuno-sidebar-active-bar: #00E5C0;
+    --inmuno-sidebar-muted: #7E8BA3;
+
+    --inmuno-body-bg: #F8FAFC;
+    --inmuno-card-bg: #FFFFFF;
+    --inmuno-card-border: #E2E8F0;
+    --inmuno-subcard-bg: #F8FAFC;
+    --inmuno-subcard-border: #F1F5F9;
+
+    --inmuno-text-primary: #0F172A;
+    --inmuno-text-secondary: #64748B;
+    --inmuno-text-muted: #94A3B8;
+}
+
+body {
+    background-color: var(--inmuno-body-bg);
+    color: var(--inmuno-text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================================================================
+   ROOT APPLICATION LAYOUT & NATURAL VIEWPORT SCROLLING
+   ============================================================================ */
+.inmuno-layout-root {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--inmuno-body-bg);
+}
+
+.inmuno-main-container {
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.inmuno-content-scrollable {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.inmuno-content-scrollable::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.inmuno-content-scrollable::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+
+.inmuno-content-scrollable::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+
+.inmuno-content-scrollable::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+.inmuno-page-body {
+    flex: 1 0 auto;
+    padding: 1.25rem 1.5rem 2rem 1.5rem;
+}
+
+/* ============================================================================
+   SIDEBAR INMUNO OS / VERILIS - AUTO-EXPANDIBLE POR HOVER (64px -> 250px)
+   ============================================================================ */
+.inmuno-sidebar-wrapper {
+    width: 64px;
+    min-width: 64px;
+    max-width: 64px;
+    height: 100vh;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1040;
+}
+
+.inmuno-sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 64px;
+    min-width: 64px;
+    max-width: 64px;
+    background-color: var(--inmuno-sidebar-bg);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    user-select: none;
+    z-index: 1050;
+    flex-shrink: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    white-space: nowrap;
+    transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s ease;
+}
+
+.inmuno-sidebar:hover {
+    width: 250px;
+    min-width: 250px;
+    max-width: 250px;
+    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.55);
+}
+
+.inmuno-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.inmuno-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.inmuno-brand-container {
+    padding: 14px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+}
+
+.inmuno-brand-logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #05B292 0%, #00876F 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 10px rgba(5, 178, 146, 0.35);
+    flex-shrink: 0;
+}
+
+.inmuno-brand-text {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    pointer-events: none;
+}
+
+.inmuno-sidebar:hover .inmuno-brand-text {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.inmuno-brand-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.inmuno-brand-badge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #00E5C0;
+    border: 1px solid rgba(0, 229, 192, 0.4);
+    background: rgba(0, 229, 192, 0.1);
+    border-radius: 6px;
+    padding: 1px 5px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.inmuno-brand-tagline,
+.inmuno-brand-sub {
+    font-size: 0.67rem;
+    color: var(--inmuno-sidebar-muted);
+    margin-top: 2px;
+    line-height: 1.2;
+}
+
+.inmuno-nav-section-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #55627A;
+    padding: 10px 14px 4px 14px;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.inmuno-sidebar:hover .inmuno-nav-section-label {
+    opacity: 1;
+}
+
+.inmuno-nav-menu {
+    padding: 8px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-grow: 1;
+}
+
+.inmuno-nav-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 9px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #94A3B8;
+    transition: all 0.15s ease-in-out;
+    position: relative;
+    gap: 12px;
+    min-height: 44px;
+}
+
+.inmuno-nav-item:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.inmuno-nav-item.active {
+    background: var(--inmuno-sidebar-active);
+    color: #FFFFFF;
+}
+
+.inmuno-nav-item.active .inmuno-nav-icon {
+    color: #00E5C0;
+    background: rgba(0, 229, 192, 0.15);
+}
+
+.inmuno-nav-item.active .inmuno-active-indicator {
+    position: absolute;
+    right: 8px;
+    width: 3px;
+    height: 16px;
+    border-radius: 3px;
+    background-color: var(--inmuno-sidebar-active-bar);
+    box-shadow: 0 0 8px var(--inmuno-sidebar-active-bar);
+}
+
+.inmuno-nav-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: var(--inmuno-sidebar-muted);
+    background: rgba(255, 255, 255, 0.03);
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+}
+
+.inmuno-nav-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    pointer-events: none;
+}
+
+.inmuno-sidebar:hover .inmuno-nav-text {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.inmuno-nav-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: block;
+    line-height: 1.2;
+    color: inherit;
+}
+
+.inmuno-nav-subtitle {
+    font-size: 0.65rem;
+    color: var(--inmuno-sidebar-muted);
+    display: block;
+    margin-top: 1px;
+}
+
+.inmuno-kbd-chip {
+    font-size: 0.6rem;
+    font-family: monospace;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(5, 178, 146, 0.2);
+    color: #00E5C0;
+    border: 1px solid rgba(5, 178, 146, 0.35);
+    margin-right: 4px;
+}
+
+.inmuno-sidebar-footer {
+    padding: 10px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    margin-top: auto;
+    background: rgba(0, 0, 0, 0.2);
+    min-height: 52px;
+}
+
+.inmuno-user-info-sidebar,
+.inmuno-logout-btn,
+.inmuno-footer-security-text {
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    pointer-events: none;
+}
+
+.inmuno-sidebar:hover .inmuno-user-info-sidebar,
+.inmuno-sidebar:hover .inmuno-logout-btn,
+.inmuno-sidebar:hover .inmuno-footer-security-text {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.inmuno-user-avatar-sm {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #05B292, #00735E);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.inmuno-user-name-sidebar {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #F8FAFC;
+    line-height: 1.2;
+}
+
+.inmuno-user-role-sidebar {
+    font-size: 0.64rem;
+    color: #7E8BA3;
+}
+
+.inmuno-footer-security-text {
+    font-size: 0.63rem;
+    color: #55627A;
+}
+
+.inmuno-sidebar-footer-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--inmuno-sidebar-muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 4px;
+    border-radius: 6px;
+}
+
+.inmuno-sidebar-footer-link:hover {
+    color: #FFFFFF;
+}
+
+.inmuno-footer-tagline {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.35);
+    margin-top: 6px;
+    padding-left: 4px;
+}
+
+/* ============================================================================
+   TOP NAVBAR INMUNO OS
+   ============================================================================ */
+.inmuno-topbar {
+    height: 60px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--inmuno-card-border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.inmuno-search-box {
+    display: flex;
+    align-items: center;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 6px 14px;
+    width: 380px;
+    transition: all 0.2s ease;
+}
+
+.inmuno-search-box:focus-within {
+    border-color: var(--inmuno-teal);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px var(--inmuno-teal-light);
+}
+
+.inmuno-search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.8rem;
+    color: var(--inmuno-text-primary);
+    width: 100%;
+    margin-left: 8px;
+}
+
+.inmuno-search-box input::placeholder {
+    color: var(--inmuno-text-muted);
+}
+
+.inmuno-kbd-badge {
+    background: #E2E8F0;
+    color: #64748B;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-family: monospace;
+    padding: 2px 5px;
+    margin-left: 6px;
+}
+
+.inmuno-center-selector {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--inmuno-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.inmuno-center-badge {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--inmuno-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+}
+
+.inmuno-center-selector:hover {
+    border-color: #CBD5E1;
+    background: #F8FAFC;
+}
+
+.inmuno-notification-bell {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748B;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.inmuno-notification-bell:hover {
+    background: #F1F5F9;
+    color: var(--inmuno-text-primary);
+}
+
+.inmuno-topbar-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748B;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    background: transparent;
+}
+
+.inmuno-topbar-btn:hover {
+    background: #F1F5F9;
+    color: var(--inmuno-teal);
+}
+
+.inmuno-notification-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 7px;
+    height: 7px;
+    background-color: #F97316;
+    border-radius: 50%;
+    border: 1.5px solid #FFFFFF;
+}
+
+.inmuno-user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 8px;
+}
+
+.inmuno-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #CCFBF1;
+    color: #0F766E;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.inmuno-user-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--inmuno-text-primary);
+    line-height: 1.2;
+}
+
+.inmuno-user-role {
+    font-size: 0.7rem;
+    color: var(--inmuno-text-secondary);
+    line-height: 1.2;
+}
+
+/* ============================================================================
+   BREADCRUMBS & ACTION TOOLBAR
+   ============================================================================ */
+.inmuno-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    gap: 12px;
+}
+
+.inmuno-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--inmuno-text-secondary);
+}
+
+.inmuno-breadcrumb a {
+    color: var(--inmuno-text-secondary);
+    text-decoration: none;
+}
+
+.inmuno-breadcrumb a:hover {
+    color: var(--inmuno-teal);
+}
+
+.inmuno-breadcrumb .current {
+    font-weight: 700;
+    color: var(--inmuno-text-primary);
+    display: flex;
+    align-items: center;
+}
+
+.inmuno-bullet {
+    color: var(--inmuno-teal);
+    margin-right: 6px;
+    font-size: 0.65rem;
+}
+
+/* Pill Buttons */
+.btn-pill-danger {
+    color: #DC2626 !important;
+    border: 1px solid #FECACA !important;
+    background-color: #FFF5F5 !important;
+    border-radius: 20px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    padding: 5px 16px !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-pill-danger:hover {
+    background-color: #FEE2E2 !important;
+    border-color: #FCA5A5 !important;
+}
+
+.btn-pill-secondary {
+    color: #475569 !important;
+    border: 1px solid #CBD5E1 !important;
+    background-color: #FFFFFF !important;
+    border-radius: 20px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    padding: 5px 16px !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-pill-secondary:hover {
+    background-color: #F8FAFC !important;
+    border-color: #94A3B8 !important;
+}
+
+.btn-pill-teal {
+    color: #FFFFFF !important;
+    background-color: var(--inmuno-teal) !important;
+    border: none !important;
+    border-radius: 20px !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    padding: 6px 18px !important;
+    box-shadow: 0 1px 3px rgba(5, 178, 146, 0.3) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-pill-teal:hover {
+    background-color: var(--inmuno-teal-hover) !important;
+    box-shadow: 0 2px 6px rgba(5, 178, 146, 0.4) !important;
+}
+
+/* ============================================================================
+   ALERT BANNER (SUCCESS)
+   ============================================================================ */
+.alert-inmuno-success {
+    background-color: #E6F9F3;
+    border: 1px solid #A3E9D4;
+    color: #065F46;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    box-shadow: 0 1px 2px rgba(5, 178, 146, 0.05);
+}
+
+.alert-inmuno-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--inmuno-teal);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+}
+
+/* ============================================================================
+   CARDS & IDENTIFICATIVA SECTION
+   ============================================================================ */
+.inmuno-card {
+    background-color: var(--inmuno-card-bg);
+    border: 1px solid var(--inmuno-card-border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.inmuno-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.inmuno-badge-pill {
+    background-color: #E8FAF5;
+    color: var(--inmuno-teal);
+    border: 1px solid #A7F3D0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.inmuno-action-icon-btn {
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    font-size: 0.85rem;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.inmuno-action-icon-btn:hover {
+    color: var(--inmuno-teal);
+    background: #F1F5F9;
+}
+
+.inmuno-patient-name {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--inmuno-text-primary);
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    line-height: 1.25;
+}
+
+.inmuno-data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    font-size: 0.8rem;
+}
+
+.inmuno-data-table td {
+    padding: 3px 0;
+    vertical-align: middle;
+}
+
+.inmuno-data-label {
+    color: var(--inmuno-text-secondary);
+    font-weight: 500;
+    width: 48%;
+}
+
+.inmuno-data-value {
+    color: var(--inmuno-text-primary);
+    font-weight: 700;
+    text-align: right;
+}
+
+.inmuno-badge-gender-male {
+    background-color: var(--inmuno-cyan-badge);
+    color: var(--inmuno-cyan-text);
+    border: 1px solid var(--inmuno-cyan-border);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 14px;
+}
+
+.inmuno-badge-gender-female {
+    background-color: #FDF2F8;
+    color: #DB2777;
+    border: 1px solid #FBCFE8;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 14px;
+}
+
+.inmuno-copy-btn {
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    font-size: 0.75rem;
+    margin-left: 6px;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.inmuno-copy-btn:hover {
+    color: var(--inmuno-teal);
+}
+
+.inmuno-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #F1F5F9;
+    padding-top: 12px;
+    margin-top: auto;
+    font-size: 0.7rem;
+    color: var(--inmuno-text-secondary);
+}
+
+/* ============================================================================
+   DATOS MÉDICOS & SEROLOGÍA
+   ============================================================================ */
+.inmuno-section-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--inmuno-text-primary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+}
+
+.inmuno-subcard {
+    background-color: var(--inmuno-subcard-bg);
+    border: 1px solid #EDF2F7;
+    border-radius: 10px;
+    padding: 14px;
+    height: 100%;
+}
+
+.inmuno-subcard-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #334155;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.inmuno-subcard-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    margin-bottom: 7px;
+}
+
+.inmuno-subcard-label {
+    color: var(--inmuno-text-secondary);
+}
+
+.inmuno-subcard-val {
+    font-weight: 700;
+    color: var(--inmuno-text-primary);
+}
+
+.inmuno-badge-rh-positive {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 6px;
+}
+
+.inmuno-badge-sindato {
+    background-color: #F1F5F9;
+    color: #64748B;
+    border: 1px solid #E2E8F0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+/* ============================================================================
+   HLA HISTOCOMPATIBILIDAD MOLECULAR CARD
+   ============================================================================ */
+.inmuno-hla-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--inmuno-card-border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.inmuno-hla-header-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: #E0FBF6;
+    color: var(--inmuno-teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.inmuno-badge-sample-id {
+    background-color: #F1F5F9;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+}
+
+.inmuno-badge-validated {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #86EFAC;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inmuno-btn-teal {
+    background-color: var(--inmuno-teal);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    transition: all 0.2s ease;
+}
+
+.inmuno-btn-teal:hover {
+    background-color: var(--inmuno-teal-hover);
+    color: #FFFFFF;
+}
+
+/* Allele Locus Box */
+.inmuno-locus-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: all 0.2s ease;
+}
+
+.inmuno-locus-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.inmuno-locus-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.inmuno-locus-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--inmuno-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inmuno-locus-class {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--inmuno-text-secondary);
+}
+
+.inmuno-allele-pill {
+    background-color: var(--inmuno-allele-bg);
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 7px 12px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.inmuno-allele-tag {
+    color: var(--inmuno-allele-tag);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+/* Blank allele pill (e.g. for DPA1*-) */
+.inmuno-allele-pill.pill-blank {
+    background-color: #E2E8F0;
+    color: #94A3B8;
+}
+
+.inmuno-allele-pill.pill-blank .inmuno-allele-tag {
+    color: #64748B;
+}
+
+/* ============================================================================
+   STATUS FOOTER BAR
+   ============================================================================ */
+.inmuno-status-footer {
+    height: 32px;
+    background-color: #FFFFFF;
+    border-top: 1px solid var(--inmuno-card-border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--inmuno-text-secondary);
+    user-select: none;
+    position: sticky;
+    bottom: 0;
+    z-index: 900;
+}
+
+.inmuno-status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}

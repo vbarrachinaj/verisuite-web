@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeriSuite — Presentación Ejecutiva &amp; Suite Clínica, Longevidad, LIS y Veterinaria</title>
+    <meta name="description" content="Plataforma SaaS Multi-Tenant de Diagnóstico Clínico, Gestión Hospitalaria HCE, e-Receta Oficial RD 1718/2010, Laboratorio LIS de 6.622 pruebas, Longevidad y Veterinaria." />
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 Free -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        veri: {
+                            navy: '#0F172A',
+                            slate: '#334155',
+                            teal: '#05B292',
+                            tealDark: '#047857',
+                            tealLight: '#E6F9F3',
+                            blue: '#2563EB',
+                            amber: '#D97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            font-family: 'Inter', sans-serif;
+        }
+        .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* Patrón técnico arquitectónico sutil en tonos claros */
+        .tech-grid-bg {
+            background-color: #F8FAFC;
+            background-image:
+                radial-gradient(at 15% 10%, rgba(5, 178, 146, 0.09) 0px, transparent 50%),
+                radial-gradient(at 85% 5%, rgba(37, 99, 235, 0.07) 0px, transparent 50%),
+                linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Barra superior cristalina clara */
+        .light-glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid #E2E8F0;
+            box-shadow: 0 4px 20px -5px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Tarjetas de presentación técnica claras */
+        .pres-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+            transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .pres-card:hover {
+            border-color: #05B292;
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -12px rgba(5, 178, 146, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+        }
+
+        /* Gradiente corporativo técnico para titulares */
+        .gradient-heading {
+            background: linear-gradient(135deg, #047857 0%, #05B292 45%, #2563EB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Botón principal esmeralda clínico */
+        .btn-primary-clinical {
+            background: linear-gradient(135deg, #05B292 0%, #047857 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px -4px rgba(5, 178, 146, 0.4);
+            transition: all 0.2s ease;
+        }
+        .btn-primary-clinical:hover {
+            background: linear-gradient(135deg, #04967A 0%, #065F46 100%);
+            box-shadow: 0 12px 25px -4px rgba(5, 178, 146, 0.55);
+            transform: translateY(-1px);
+        }
+
+        /* Etiqueta numerada de diapositiva de presentación */
+        .slide-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background-color: #E6F9F3;
+            border: 1px solid #A7F3D0;
+            color: #047857;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-veri-teal selection:text-white">
+
+    <!-- ========================================================================= -->
+    <!-- BARRA SUPERIOR DE PRESENTACIÓN EJECUTIVA (CLARA, LIMPIA Y TÉCNICA)        -->
+    <!-- ========================================================================= -->
+    <header class="fixed top-0 inset-x-0 z-50 light-glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Corporativo -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-veri-teal to-emerald-700 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-veri-teal/25">
+                    <i class="fa-solid fa-flask-vial"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">Veri<span class="text-veri-teal">Suite</span></span>
+                        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            v3.4 Enterprise SaaS
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-medium hidden sm:block">
+                        Clinical EHR &bull; Laboratory LIS &bull; Longevity &bull; Veterinary OS
+                    </p>
+                </div>
+            </a>
+
+            <!-- Índice de Diapositivas de la Presentación -->
+            <nav class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1.5 rounded-full border border-slate-200/80 text-xs font-semibold text-slate-600">
+                <a href="#slide-1" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">01. Visión</a>
+                <a href="#showcases" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">02. Recorrido Visual</a>
+                <a href="#slide-2" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">03. 12 Módulos</a>
+                <a href="#slide-4" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">04. Normativa</a>
+                <a href="#slide-5" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">05. Planes</a>
+            </nav>
+
+            <!-- Botones de Acción Directa -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="togglePresentationFullscreen()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold shadow-sm transition" title="Pantalla Completa para Proyector o Visita Comercial">
+                    <i class="fa-solid fa-tv text-veri-teal"></i>
+                    <span id="presFullscreenText">Modo Proyector</span>
+                </button>
+                <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank"
+                   class="btn-primary-clinical font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl flex items-center gap-2">
+                    <span>Abrir App Demo</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- DIAPOSITIVA 01: HERO EJECUTIVO & LANZADOR POR VERTICALES (MODO CLARO)     -->
+    <!-- ========================================================================= -->
+    <section id="slide-1" class="relative pt-32 pb-20 lg:pt-36 lg:pb-24 tech-grid-bg border-b border-slate-200 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Cabecera Técnica de Diapositiva -->
+            <div class="flex justify-center mb-6">
+                <div class="slide-pill shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-veri-teal animate-pulse"></span>
+                    <span>DIAPOSITIVA 01 &bull; PLATAFORMA CLÍNICA &amp; DIAGNÓSTICA MULTI-TENANT</span>
+                </div>
+            </div>
+
+            <!-- Titular Ejecutivo -->
+            <div class="text-center max-w-4xl mx-auto">
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 leading-[1.12] mb-6">
+                    Precisión Diagnóstica y Gestión Clínica <br class="hidden sm:inline" />
+                    <span class="gradient-heading">en una Sola Arquitectura Modular</span>
+                </h1>
+                <p class="text-slate-600 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed mb-8">
+                    Diseñado sobre <strong class="text-slate-900">.NET 8 Clean Architecture</strong> para unificar <strong class="text-slate-900">Agenda Inteligente Multi-Box</strong>, <strong class="text-slate-900">Historia Clínica Electrónica (HCE)</strong>, <strong class="text-slate-900">Receta Oficial RD 1718/2010</strong>, <strong class="text-slate-900">Facturación TPV/Mutuas</strong> y un <strong class="text-slate-900">Laboratorio LIS de 6.622 determinaciones</strong>.
+                </p>
+
+                <!-- Banda de Métricas Técnicas de Confianza -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto mb-12">
+                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3 px-4 shadow-sm">
+                        <div class="font-display font-extrabold text-2xl text-veri-tealDark font-mono">6.622</div>
+                        <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Pruebas en Catálogo LIS</div>
+                    </div>
+                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3 px-4 shadow-sm">
+                        <div class="font-display font-extrabold text-2xl text-blue-600 font-mono">12 Módulos</div>
+                        <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Activables por Feature-Flag</div>
+                    </div>
+                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3 px-4 shadow-sm">
+                        <div class="font-display font-extrabold text-2xl text-slate-900 font-mono">ISO 15189</div>
+                        <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">&amp; 21 CFR Part 11 Audit</div>
+                    </div>
+                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3 px-4 shadow-sm">
+                        <div class="font-display font-extrabold text-2xl text-amber-600 font-mono">3 Sectores</div>
+                        <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Clínica &bull; LIS &bull; Veterinaria</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAS 3 VERTICALES DE NEGOCIO (TARJETAS CLARAS CON ACCESO EXTERNO A LA DEMO) -->
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-6">
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500">
+                        <i class="fa-solid fa-desktop text-veri-teal mr-1.5"></i> Selecciona el entorno para lanzar la demostración interactiva en ventana dedicada
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- VERTICAL 1: CLÍNICA & LONGEVIDAD -->
+                    <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank"
+                       class="pres-card rounded-3xl p-7 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                       style="border-top: 4px solid #05B292;">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Clínica + LIS + Longevidad
+                                </span>
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-veri-teal text-xl group-hover:bg-veri-teal group-hover:text-white transition-colors">
+                                    <i class="fa-solid fa-user-doctor"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2 group-hover:text-veri-tealDark transition-colors">
+                                1. Clínicas Privadas &amp; Longevidad
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                                Entorno <strong class="text-slate-900">Centro Madrid (Dra. Carmen López)</strong>. Incluye Agenda Multi-Box, Estación HCE, e-Receta Oficial con QR, Firma de Consentimientos en Tablet, TPV/Mutuas y Portal de Edad Biológica.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Agenda Multi-Box</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">e-Receta RD 1718/2010</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Portal Longevidad</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-veri-tealDark">
+                            <span>Abrir Demo Clínica &amp; Longevidad</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <!-- VERTICAL 2: LABORATORIO CLÍNICO LIS -->
+                    <a href="demo-app.html?module=worklist&tenant=inlab" target="_blank"
+                       class="pres-card rounded-3xl p-7 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                       style="border-top: 4px solid #2563EB;">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                                    Solo Laboratorio (6.622 Tests)
+                                </span>
+                                <div class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                    <i class="fa-solid fa-flask-vial"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                                2. Laboratorio de Análisis (LIS)
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                                Entorno <strong class="text-slate-900">InLab Diagnóstico Central (Dr. Jordi Prat)</strong>. Incluye Worklist de muestras, Recepción Ágil F10 con cálculo automático de tubos, validación en Modo Foco y Informes QuestPDF.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Trazabilidad Barcode</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Modo Foco F10</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Doble Firma ISO</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-blue-600">
+                            <span>Abrir Demo Laboratorio LIS</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <!-- VERTICAL 3: HOSPITAL VETERINARIO -->
+                    <a href="demo-app.html?module=patients&tenant=vet" target="_blank"
+                       class="pres-card rounded-3xl p-7 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                       style="border-top: 4px solid #D97706;">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                                    Relación Tutor 1:N Mascotas
+                                </span>
+                                <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 text-xl group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                                    <i class="fa-solid fa-paw"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2 group-hover:text-amber-700 transition-colors">
+                                3. Hospitales &amp; Clínicas Veterinarias
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                                Entorno <strong class="text-slate-900">Hosp. Veterinario San Antón (Dr. Mendoza)</strong>. Jerarquía Propietario/Tutor con múltiples animales (Perro, Gato, Caballo), microchip, peso y rangos analíticos por especie.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Tutor 1:N Animales</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Rangos por Especie</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Avisos SMS al Tutor</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-amber-700">
+                            <span>Abrir Demo Suite Veterinaria</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- DIAPOSITIVA 02: SHOWCASES VISUALES ALTERNOS CON MOCKUPS DE PANTALLAS      -->
+    <!-- ========================================================================= -->
+    <section id="showcases" class="py-20 bg-white border-b border-slate-200 scroll-mt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+
+            <!-- SHOWCASE 1 (TEXTO IZQ + VISUAL DERECHA): EXTRACCIÓN, TUBOS & MODO FOCO LIS -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="slide-pill">
+                        <i class="fa-solid fa-vial-virus"></i>
+                        <span>Módulo Laboratorio Clínico (LIS)</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
+                        Dispensación de Tubos, Etiquetas Barcode &amp; Validación Modo Foco
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Automatiza todo el flujo pre-analítico y analítico desde la petición hasta el informe vectorial firmado, eliminando errores manuales de etiquetado y transcripción.
+                    </p>
+
+                    <ul class="space-y-3.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Cálculo Automático de Contenedores:</strong> Agrupa las 6.622 pruebas del catálogo en los tubos exactos (Oro Gel, Lila EDTA, Azul Citrato, Verde Heparina).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Etiquetado Barcode Inteligente:</strong> Impresión directa de etiquetas identificativas por contenedor con orden de llenado recomendado.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Modo Foco (F10) &amp; Semáforo Médico:</strong> Clasificación instantánea (Normal, Bajo, Alto, Pánico Crítico) evaluando edad, sexo biológico y especie.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Doble Validación &amp; QuestPDF:</strong> Validación técnica + firma facultativa ISO 15189 con informe PDF vectorial y código QR verificable.</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="demo-app.html?module=order-entry&tenant=inlab" target="_blank" class="btn-primary-clinical px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                            <span>Probar Recepción y Tubos (F10)</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                        <a href="demo-app.html?module=results&tenant=inlab" target="_blank" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold inline-flex items-center gap-2 transition">
+                            <span>Abrir Modo Foco</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visual Mockup Compuesto (Monitor Desktop + Tablet Superpuesta) -->
+                <div class="lg:col-span-7 relative">
+                    <div class="relative rounded-3xl bg-gradient-to-br from-slate-100 via-emerald-50/40 to-blue-50/60 p-6 sm:p-8 border border-slate-200 shadow-inner">
+                        <!-- Monitor Desktop Simulado -->
+                        <div class="rounded-2xl bg-white border border-slate-300 shadow-2xl overflow-hidden">
+                            <div class="bg-slate-900 px-4 py-2 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                    <span class="ml-2 text-[10px] font-mono text-slate-300">VeriLIS • Modo Foco Analítico (#261125-0041)</span>
+                                </div>
+                                <span class="text-[10px] font-mono text-emerald-400">ISO 15189 Activo</span>
+                            </div>
+                            <div class="p-4 space-y-2.5 text-xs">
+                                <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                    <div>
+                                        <span class="font-bold text-slate-900">Elena Domínguez Vega</span>
+                                        <span class="text-[10px] text-slate-500 ml-2">38a &bull; Mujer &bull; Perfil Longevidad 360</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Validación Lista</span>
+                                </div>
+                                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                                    <table class="w-full text-left text-[11px]">
+                                        <thead class="bg-slate-100 text-slate-500 uppercase font-mono text-[9px]">
+                                            <tr><th class="py-1.5 px-3">Biomarcador</th><th class="py-1.5 px-2">Valor</th><th class="py-1.5 px-2">Ref.</th><th class="py-1.5 px-3">Estado</th></tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr>
+                                                <td class="py-2 px-3 font-semibold text-slate-800">Glucosa Basal</td>
+                                                <td class="py-2 px-2 font-mono font-bold text-slate-900">86 mg/dL</td>
+                                                <td class="py-2 px-2 font-mono text-slate-400">70 - 105</td>
+                                                <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[9px]">NORMAL</span></td>
+                                            </tr>
+                                            <tr class="bg-amber-50/50">
+                                                <td class="py-2 px-3 font-semibold text-slate-800">Vitamina D (25-OH)</td>
+                                                <td class="py-2 px-2 font-mono font-bold text-amber-700">23.4 ng/mL</td>
+                                                <td class="py-2 px-2 font-mono text-slate-400">30 - 100</td>
+                                                <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 font-bold text-[9px]">BAJO [L] &darr;</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 px-3 font-semibold text-slate-800">Hormona AMH</td>
+                                                <td class="py-2 px-2 font-mono font-bold text-slate-900">2.85 ng/mL</td>
+                                                <td class="py-2 px-2 font-mono text-slate-400">1.2 - 4.5</td>
+                                                <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[9px]">NORMAL</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tablet Superpuesta: Dispensación de Tubos Barcode -->
+                        <div class="mt-4 sm:mt-0 sm:w-72 sm:ml-auto sm:-mt-16 relative z-10 rounded-2xl bg-white border-2 border-slate-800 shadow-2xl p-3.5">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
+                                <span class="text-[10px] font-bold text-slate-800 uppercase"><i class="fa-solid fa-barcode text-veri-teal mr-1"></i>Tubos a Extraer</span>
+                                <span class="text-[9px] font-mono bg-slate-900 text-white px-2 py-0.5 rounded">2 Barcodes</span>
+                            </div>
+                            <div class="space-y-2 text-[11px]">
+                                <div class="p-2 rounded-xl bg-amber-50 border border-amber-200 flex items-center gap-2.5">
+                                    <span class="w-3.5 h-8 rounded-full bg-amber-400 border border-amber-600 flex-shrink-0"></span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Tubo Oro Gel (5mL)</div>
+                                        <div class="font-mono text-[9px] text-slate-500">261125-0041-T01</div>
+                                    </div>
+                                </div>
+                                <div class="p-2 rounded-xl bg-purple-50 border border-purple-200 flex items-center gap-2.5">
+                                    <span class="w-3.5 h-8 rounded-full bg-purple-500 border border-purple-700 flex-shrink-0"></span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Tubo Lila EDTA K3</div>
+                                        <div class="font-mono text-[9px] text-slate-500">261125-0041-T02</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHOWCASE 2 (VISUAL IZQ + TEXTO DERECHA): AGENDA MULTI-BOX, TÓTEM Y MONITOR TV CON VOZ -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Visual Mockup Compuesto Izquierda -->
+                <div class="lg:col-span-7 order-2 lg:order-1 relative">
+                    <div class="relative rounded-3xl bg-gradient-to-br from-blue-50/70 via-slate-100 to-emerald-50/60 p-6 sm:p-8 border border-slate-200 shadow-inner">
+                        <!-- Monitor Desktop: Parrilla Multi-Box -->
+                        <div class="rounded-2xl bg-white border border-slate-300 shadow-2xl overflow-hidden">
+                            <div class="bg-slate-900 px-4 py-2 flex items-center justify-between">
+                                <span class="text-[10px] font-mono text-slate-300">VeriSuite • Agenda Multi-Box por Salas</span>
+                                <span class="text-[10px] font-mono text-rose-400">● En directo: 09:45 h</span>
+                            </div>
+                            <div class="p-4 grid grid-cols-3 gap-2.5 text-[11px]">
+                                <div class="p-2.5 rounded-xl bg-emerald-50 border-l-4 border-veri-teal border border-emerald-200">
+                                    <div class="text-[9px] font-mono text-emerald-700 font-bold">09:30 &bull; BOX 01</div>
+                                    <div class="font-bold text-slate-900 mt-0.5">Elena Domínguez</div>
+                                    <div class="text-[10px] text-slate-600">Longevidad 360</div>
+                                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-amber-200 text-amber-900 font-bold text-[9px]">En Sala (LON-104)</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-amber-50 border-l-4 border-amber-500 border border-amber-200">
+                                    <div class="text-[9px] font-mono text-amber-800 font-bold">10:00 &bull; BOX EXT</div>
+                                    <div class="font-bold text-slate-900 mt-0.5">Carlos Alcaraz</div>
+                                    <div class="text-[10px] text-slate-600">Extracción CAR</div>
+                                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-sky-200 text-sky-900 font-bold text-[9px]">En Consulta</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-purple-50 border-l-4 border-purple-500 border border-purple-200">
+                                    <div class="text-[9px] font-mono text-purple-800 font-bold">10:30 &bull; ECO 04</div>
+                                    <div class="font-bold text-slate-900 mt-0.5">Marta Valls</div>
+                                    <div class="text-[10px] text-slate-600">Eco + AMH</div>
+                                    <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-amber-200 text-amber-900 font-bold text-[9px]">En Sala (FER-305)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Monitor TV Sala de Espera + Tótem Superpuesto -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 sm:-mt-8 relative z-10 sm:px-4">
+                            <div class="rounded-2xl bg-slate-900 text-white p-4 border-2 border-slate-700 shadow-2xl">
+                                <div class="flex items-center justify-between text-[10px] text-emerald-400 font-mono mb-1">
+                                    <span><i class="fa-solid fa-tv mr-1"></i>MONITOR TV SALA ESPERA</span>
+                                    <span><i class="fa-solid fa-volume-high"></i> VOZ</span>
+                                </div>
+                                <div class="text-2xl font-display font-extrabold font-mono text-emerald-400">LON-104</div>
+                                <div class="text-xs font-semibold text-white mt-0.5">Pase a: Consultorio 1 Longevidad</div>
+                            </div>
+                            <div class="rounded-2xl bg-white p-4 border-2 border-veri-teal shadow-2xl flex items-center justify-between">
+                                <div>
+                                    <div class="text-[10px] font-bold text-veri-tealDark uppercase"><i class="fa-solid fa-tablet-screen-button mr-1"></i>Tótem Check-In</div>
+                                    <div class="text-xs font-bold text-slate-900 mt-0.5">Llegada Confirmada RGPD</div>
+                                    <div class="text-[10px] text-slate-500">Ticket anonimizado impreso</div>
+                                </div>
+                                <span class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-base"><i class="fa-solid fa-check"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Texto Explicativo Derecha -->
+                <div class="lg:col-span-5 order-1 lg:order-2 space-y-6">
+                    <div class="slide-pill">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Circuito de Recepción Inteligente</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
+                        Agenda Multi-Box, Tótem Auto Check-In &amp; Monitor TV con Voz
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Controla simultáneamente médicos, salas físicas y tiempos de espera desde una sola parrilla operativa conectada en tiempo real con recepción.
+                    </p>
+
+                    <ul class="space-y-3.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Parrilla por Salas y Consultorios:</strong> Evita solapamientos entre profesionales y boxes de pruebas o extracciones.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Buscador Inteligente de Huecos:</strong> Localiza al instante la próxima franja libre combinando agenda y gabinete.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Auto-Recepción en Tótem Táctil:</strong> El paciente registra su llegada por DNI o QR sin hacer cola en el mostrador.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Llamada en TV Anonimizada (RGPD):</strong> Timbre hospitalario y voz sintetizada llamando por ticket alfanumérico.</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank" class="btn-primary-clinical px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                            <span>Probar Agenda Multi-Box</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                        <a href="demo-app.html?module=tv&tenant=madrid" target="_blank" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold inline-flex items-center gap-2 transition">
+                            <i class="fa-solid fa-volume-high text-amber-600"></i>
+                            <span>Escuchar Monitor TV</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHOWCASE 3 (TEXTO IZQ + VISUAL DERECHA): CONSULTA HCE, E-RECETA OFICIAL & FIRMA EN TABLET -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="slide-pill">
+                        <i class="fa-solid fa-file-prescription"></i>
+                        <span>Estación Clínica &amp; Prescripción</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
+                        Historia Clínica HCE, e-Receta RD 1718/2010 &amp; Firma en Tablet
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Todo lo que el facultativo necesita dentro del consultorio para atender sin papeles, prescribir con validez legal y recabar consentimientos firmados.
+                    </p>
+
+                    <ul class="space-y-3.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Curso Clínico SOAP &amp; Biometría:</strong> Plantillas rápidas por especialidad, constantes vitales y cálculo de IMC en tiempo real.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Receta Médica Privada Oficial:</strong> Cumple Real Decreto 1718/2010 con código NICA, firma colegiada y Código Seguro CSV + QR.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Consentimientos Firmados en Pantalla:</strong> Trazo manuscrito en tablet o ratón sellado criptográficamente con hash SHA-256.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Telemedicina WebRTC Integrada:</strong> Videoconsulta cifrada punto a punto y envío de enlace directo por WhatsApp.</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-2">
+                        <a href="demo-app.html?module=consultation&tenant=madrid" target="_blank" class="btn-primary-clinical px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                            <span>Probar Consulta, e-Receta y Firma</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visual Mockup Compuesto: Receta Oficial QR + Tablet Firma -->
+                <div class="lg:col-span-7 relative">
+                    <div class="relative rounded-3xl bg-gradient-to-br from-emerald-50/70 via-slate-100 to-slate-200/70 p-6 sm:p-8 border border-slate-200 shadow-inner">
+                        <!-- Documento Receta Oficial Simulado -->
+                        <div class="rounded-2xl bg-white border-2 border-slate-800 shadow-2xl p-5">
+                            <div class="flex items-start justify-between border-b border-slate-200 pb-3 mb-3">
+                                <div>
+                                    <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">RECETA MÉDICA PRIVADA OFICIAL &bull; RD 1718/2010</span>
+                                    <h4 class="font-display font-bold text-base text-slate-900 mt-1">VeriSuite Madrid Longevity Center</h4>
+                                    <div class="text-[10px] text-slate-500 font-mono">NICA: 28004918 &bull; Dra. Carmen López (Col. 28/491820)</div>
+                                </div>
+                                <div class="text-center p-1.5 bg-slate-50 border border-slate-200 rounded-lg">
+                                    <i class="fa-solid fa-qrcode text-3xl text-slate-900"></i>
+                                    <div class="text-[8px] font-mono font-bold text-slate-600">CSV VERIFICABLE</div>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5 text-xs text-slate-800">
+                                <div class="p-2 rounded bg-slate-50 border border-slate-200 flex justify-between">
+                                    <span><strong>Colecalciferol (Vitamina D3) 25.000 UI</strong></span>
+                                    <span class="font-mono text-slate-600">1 amp / 15 días</span>
+                                </div>
+                                <div class="p-2 rounded bg-slate-50 border border-slate-200 flex justify-between">
+                                    <span><strong>Magnesio Bisglicinato 400 mg</strong></span>
+                                    <span class="font-mono text-slate-600">1 cáps / noche</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tablet Superpuesta: Firma Biométrica -->
+                        <div class="mt-4 sm:mt-0 sm:w-80 sm:ml-auto sm:-mt-12 relative z-10 rounded-2xl bg-white border-2 border-slate-900 shadow-2xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-bold text-slate-900 uppercase"><i class="fa-solid fa-signature text-veri-teal mr-1"></i>Firma Consentimiento Tablet</span>
+                                <span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">SHA-256 Sellado</span>
+                            </div>
+                            <div class="h-20 rounded-xl bg-slate-50 border border-dashed border-veri-teal flex items-center justify-center relative overflow-hidden">
+                                <svg viewBox="0 0 220 60" class="w-44 h-12 stroke-slate-800 fill-none" stroke-width="2.5" stroke-linecap="round">
+                                    <path d="M 15 42 C 28 12, 42 12, 46 38 C 50 52, 65 20, 82 28 C 98 36, 112 15, 128 35 C 142 48, 165 25, 198 32" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHOWCASE 4 (VISUAL IZQ + TEXTO DERECHA): LONGEVIDAD, TPV MUTUAS & VETERINARIA 1:N -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Visual Mockup Compuesto Izquierda -->
+                <div class="lg:col-span-7 order-2 lg:order-1 relative">
+                    <div class="relative rounded-3xl bg-gradient-to-br from-amber-50/60 via-slate-100 to-rose-50/50 p-6 sm:p-8 border border-slate-200 shadow-inner">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Tarjeta Visual Portal de Longevidad -->
+                            <div class="rounded-2xl bg-slate-900 text-white p-5 border border-slate-700 shadow-2xl">
+                                <div class="text-[10px] font-mono text-emerald-400 uppercase mb-2"><i class="fa-solid fa-heart-pulse mr-1"></i>Portal Paciente &amp; Longevidad</div>
+                                <div class="flex items-baseline gap-3 mb-2">
+                                    <div>
+                                        <div class="text-[10px] text-slate-400">Edad Biológica</div>
+                                        <div class="font-display font-extrabold text-3xl text-emerald-400">36.4 <span class="text-xs font-normal">años</span></div>
+                                    </div>
+                                    <div class="border-l border-slate-700 pl-3">
+                                        <div class="text-[10px] text-slate-400">Cronológica</div>
+                                        <div class="font-display font-bold text-xl text-slate-300">44.0 a</div>
+                                    </div>
+                                </div>
+                                <div class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">
+                                    -7.6 años de rejuvenecimiento biológico
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta Visual Veterinaria 1:N + TPV -->
+                            <div class="space-y-3">
+                                <div class="rounded-2xl bg-white p-4 border-2 border-amber-400 shadow-xl">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full"><i class="fa-solid fa-paw mr-1"></i>Veterinaria 1:N</span>
+                                        <span class="text-[10px] font-mono text-slate-500">Tutora: Laura Gómez</span>
+                                    </div>
+                                    <div class="flex gap-2 text-[11px] font-bold text-slate-800">
+                                        <span class="px-2 py-1 rounded bg-slate-100 border">🐶 Thor (Canino)</span>
+                                        <span class="px-2 py-1 rounded bg-slate-100 border">🐱 Mishi (Felino)</span>
+                                    </div>
+                                </div>
+
+                                <div class="rounded-2xl bg-white p-4 border border-sky-300 shadow-xl">
+                                    <div class="flex items-center justify-between text-[11px]">
+                                        <span class="font-bold text-slate-900"><i class="fa-solid fa-credit-card text-sky-600 mr-1"></i>TPV Mutua: Sanitas</span>
+                                        <span class="font-mono font-bold text-emerald-700">Copago: 12,00 €</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Texto Explicativo Derecha -->
+                <div class="lg:col-span-5 order-1 lg:order-2 space-y-6">
+                    <div class="slide-pill">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Verticales Especializadas &amp; Facturación</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
+                        Portal de Longevidad, TPV Aseguradoras &amp; Suite Veterinaria
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Una misma arquitectura adaptable a clínicas de medicina preventiva y biohacking, policlínicas con mutuas y hospitales veterinarios.
+                    </p>
+
+                    <ul class="space-y-3.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Portal del Paciente con Edad Biológica:</strong> Acceso 2FA por SMS/PIN para visualizar edad biológica, gráficas históricas y descargar informes.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Lector de Tarjetas de Aseguradoras:</strong> Pase de tarjeta magnética (Sanitas, Adeslas, Asisa), autorización online y desglose automático de copago.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
+                            <span><strong class="text-slate-900">Jerarquía Veterinaria Tutor 1:N Mascotas:</strong> Gestión unificada de propietarios con múltiples animales, microchip y rangos por especie.</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="demo-app.html?module=portal&tenant=madrid" target="_blank" class="btn-primary-clinical px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                            <span>Probar Portal Longevidad</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                        <a href="demo-app.html?module=billing&tenant=madrid" target="_blank" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold inline-flex items-center gap-2 transition">
+                            <span>Probar TPV Mutuas</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- DIAPOSITIVA 03: CATÁLOGO DE LOS 12 MÓDULOS CON ENLACES EXTERNOS           -->
+    <!-- ========================================================================= -->
+    <section id="slide-2" class="py-20 tech-grid-bg border-b border-slate-200 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="slide-pill mb-3">
+                    <i class="fa-solid fa-cubes"></i>
+                    <span>DIAPOSITIVA 02 &bull; ECOSISTEMA FUNCIONAL COMPLETO (12 MÓDULOS EN VIVO)</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-4">
+                    Cada módulo abre una demostración interactiva real
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Construidos con la hoja de estilos real de VeriSuite (<code class="text-veri-tealDark font-mono bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">inmuno-theme.css</code>). Haz clic en cualquier tarjeta para abrir y operar ese módulo en una pestaña dedicada.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Módulo 1 -->
+                <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-veri-teal text-lg">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/clinic/agenda</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-veri-tealDark transition-colors">1. Agenda Clínica Inteligente Multi-Box</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Rejilla horaria por Salas y Consultorios, Buscador Inteligente de Huecos Libres, Monitor de Sala de Espera, Lista de Espera con rescate y llamada a TV por voz.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-veri-tealDark">
+                        <span>Abrir Módulo en Vivo</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 2 -->
+                <a href="demo-app.html?module=consultation&tenant=madrid" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 text-lg">
+                                <i class="fa-solid fa-stethoscope"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/clinic/consultation</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-emerald-700 transition-colors">2. Estación Médica HCE &amp; e-Receta</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Curso clínico SOAP con plantillas, Constantes Vitales e IMC en vivo, Receta Oficial RD 1718/2010 con QR/CSV, Firma Biométrica en Tablet y Videoconsulta WebRTC.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-700">
+                        <span>Abrir Estación de Consulta</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 3 -->
+                <a href="demo-app.html?module=billing&tenant=madrid" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 text-lg">
+                                <i class="fa-solid fa-cash-register"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/clinic/billing</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-sky-700 transition-colors">3. Facturación, TPV &amp; Lector de Mutuas</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Control de caja diaria, emisión de facturas/tickets, simulador de lector de banda magnética para tarjetas de Sanitas/Adeslas/Asisa y cálculo automático de copagos.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-sky-700">
+                        <span>Abrir Facturación y TPV</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 4 -->
+                <a href="demo-app.html?module=worklist&tenant=inlab" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-lg">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/worklist</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-blue-700 transition-colors">4. Worklist de Laboratorio Clínico LIS</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Monitorización de muestras activas, prioridad urgente STAT, trazabilidad de contenedores con código de barras, estado de validación y visor de informes QuestPDF.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-700">
+                        <span>Abrir Worklist LIS</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 5 -->
+                <a href="demo-app.html?module=order-entry&tenant=inlab" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 text-lg">
+                                <i class="fa-solid fa-circle-plus"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/order-entry (F10)</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">5. Nueva Muestra &amp; Cálculo de Tubos (F10)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Recepción ágil en 3 columnas: selección de paciente o mascota, marcado de perfiles analíticos y cálculo automático de tubos físicos (Tapón Oro, Lila, Azul, Verde).
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-700">
+                        <span>Abrir Recepción F10</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 6 -->
+                <a href="demo-app.html?module=results&tenant=inlab" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700 text-lg">
+                                <i class="fa-solid fa-vial-virus"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/results</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-cyan-700 transition-colors">6. Validación en Modo Foco Analítico</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Edita valores numéricos en tiempo real y comprueba la clasificación automática (Normal, Bajo, Alto, Pánico Crítico), Delta-Check histórico y doble firma ISO 15189.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-cyan-700">
+                        <span>Abrir Modo Foco Analítico</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 7 -->
+                <a href="demo-app.html?module=catalog&tenant=inlab" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-600 text-lg">
+                                <i class="fa-solid fa-sliders"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/panelconfiguration</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-purple-700 transition-colors">7. Configurador de Catálogo LIS &amp; Perfiles</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Consola de administración de Biomarcadores, Constructor interactivo de Perfiles Analíticos sincronizados con el TPV y Rangos estratificados por edad/sexo/especie.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-purple-700">
+                        <span>Abrir Configurador Catálogo</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 8 -->
+                <a href="demo-app.html?module=patients&tenant=vet" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 text-lg">
+                                <i class="fa-solid fa-paw"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/patients (Vet 1:N)</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-amber-700 transition-colors">8. Directorio Pacientes &amp; Suite Veterinaria</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Censo clínico con token seudonimizado ENS, consentimientos RGPD y modo Veterinario para gestionar Propietarios (Tutores) con múltiples mascotas de distintas especies.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-700">
+                        <span>Abrir Directorio Clínico / Vet</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 9 -->
+                <a href="demo-app.html?module=portal&tenant=madrid" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 text-lg">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/portal-paciente</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-rose-600 transition-colors">9. Portal del Paciente &amp; Edad Biológica</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Dashboard interactivo de longevidad: ajusta en vivo los deslizadores de Vitamina D, Inflamación y HOMA-IR para demostrar el cálculo de Edad Biológica vs. Cronológica.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-rose-600">
+                        <span>Abrir Portal de Longevidad</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 10 -->
+                <a href="demo-app.html?module=kiosk&tenant=madrid" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-600 text-lg">
+                                <i class="fa-solid fa-tablet-screen-button"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/clinic/kiosk</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-teal-700 transition-colors">10. Tótem Táctil de Auto Check-In</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Terminal táctil con teclado numérico para recepción sin colas: el paciente valida su llegada por DNI y obtiene su ticket de turno anonimizado RGPD.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-teal-700">
+                        <span>Abrir Tótem de Entrada</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 11 -->
+                <a href="demo-app.html?module=tv&tenant=madrid" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 text-lg">
+                                <i class="fa-solid fa-tv"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/clinic/waiting-tv</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-amber-700 transition-colors">11. Monitor TV Sala de Espera con Voz</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Pantalla para televisores de sala de espera con timbre hospitalario y megafonía automática por síntesis de voz en español que anuncia ticket y consultorio.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-700">
+                        <span>Abrir Monitor TV con Voz</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+
+                <!-- Módulo 12 -->
+                <a href="demo-app.html?module=settings&tenant=madrid" target="_blank" class="pres-card rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 text-lg">
+                                <i class="fa-solid fa-gear"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/clinic/settings</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-slate-700 transition-colors">12. Ajustes de Centro &amp; Feature-Flags</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Configuración de identidad sanitaria NICA y activación/desactivación en caliente de los módulos contratados (Clínica / Laboratorio) con adaptación inmediata del menú.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-700">
+                        <span>Abrir Ajustes de Centro</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- DIAPOSITIVA 03: CIRCUITO ASISTENCIAL Y DIAGNÓSTICO 360° (4 PASOS)         -->
+    <!-- ========================================================================= -->
+    <section id="slide-3" class="py-20 tech-grid-bg border-b border-slate-200 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="slide-pill mb-3">
+                    <i class="fa-solid fa-route"></i>
+                    <span>DIAPOSITIVA 03 &bull; RECORRIDO GUIADO PARA DEMOSTRACIONES EN VIVO</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-3">
+                    El Circuito del Paciente en 4 Pasos Conectados
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Guion recomendado para enseñar en menos de 3 minutos cómo fluye la información sin papeles desde la recepción hasta el teléfono móvil del paciente.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="demo-app.html?module=kiosk&tenant=madrid" target="_blank" class="pres-card rounded-3xl p-6 block relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 font-mono font-bold text-xs">PASO 01</span>
+                        <i class="fa-solid fa-tablet-screen-button text-2xl text-teal-600"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-slate-900 mb-2">Llegada &amp; Tótem Táctil</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        El paciente introduce su DNI en el kiosco táctil de la entrada, recibe su turno anonimizado (<code class="text-teal-700 font-bold">LON-104</code>) y pasa automáticamente a Sala de Espera.
+                    </p>
+                    <span class="text-xs font-bold text-teal-700">Simular Paso 1 &nearr;</span>
+                </a>
+
+                <a href="demo-app.html?module=tv&tenant=madrid" target="_blank" class="pres-card rounded-3xl p-6 block relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-mono font-bold text-xs">PASO 02</span>
+                        <i class="fa-solid fa-volume-high text-2xl text-amber-600"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-slate-900 mb-2">Llamada en TV por Voz</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        El facultativo pulsa <em>"Llamar TV"</em> desde su agenda; el monitor de la sala reproduce el timbre hospitalario y anuncia por voz el turno y el consultorio.
+                    </p>
+                    <span class="text-xs font-bold text-amber-700">Simular Paso 2 &nearr;</span>
+                </a>
+
+                <a href="demo-app.html?module=consultation&tenant=madrid" target="_blank" class="pres-card rounded-3xl p-6 block relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono font-bold text-xs">PASO 03</span>
+                        <i class="fa-solid fa-file-signature text-2xl text-emerald-600"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-slate-900 mb-2">Consulta, Firma &amp; e-Receta</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        Registro SOAP, firma manuscrita del consentimiento en tablet con sellado SHA-256, emisión de e-Receta Oficial con QR y petición analítica directa al LIS.
+                    </p>
+                    <span class="text-xs font-bold text-emerald-700">Simular Paso 3 &nearr;</span>
+                </a>
+
+                <a href="demo-app.html?module=results&tenant=inlab" target="_blank" class="pres-card rounded-3xl p-6 block relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono font-bold text-xs">PASO 04</span>
+                        <i class="fa-solid fa-vial-virus text-2xl text-blue-600"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-slate-900 mb-2">Validación LIS &amp; Portal</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        El laboratorio valida en Modo Foco con semáforo clínico y Delta-Check, firma el informe QuestPDF y publica el resultado en el Portal de Longevidad.
+                    </p>
+                    <span class="text-xs font-bold text-blue-700">Simular Paso 4 &nearr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- DIAPOSITIVA 04: ARQUITECTURA TÉCNICA, SEGURIDAD Y CUMPLIMIENTO SANITARIO  -->
+    <!-- ========================================================================= -->
+    <section id="slide-4" class="py-20 bg-white border-b border-slate-200 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="slide-pill mb-3">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>DIAPOSITIVA 04 &bull; INGENIERÍA DE SOFTWARE &amp; CUMPLIMIENTO NORMATIVO</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-3">
+                    Arquitectura de Confianza para Entornos Médicos Críticos
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Diseñado desde el núcleo para superar auditorías de calidad hospitalaria, protección de datos de salud y trazabilidad forense.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-fingerprint"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-slate-900 text-base mb-2">21 CFR Part 11 &amp; ISO 15189</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Registro de auditoría inmutable (<em>append-only</em>) de cada creación, modificación, validación técnica o firma facultativa con marca de tiempo UTC.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-prescription-bottle-medical"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-slate-900 text-base mb-2">Real Decreto 1718/2010</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Emisión de Receta Médica Privada Oficial con identificación de facultativo colegiado, código NICA del centro, firma digital y Código Seguro de Verificación (CSV).
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-building-lock"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-slate-900 text-base mb-2">Aislamiento Multi-Tenancy</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Protección por <code class="text-indigo-700 font-mono">Global Query Filters</code> en Entity Framework Core a nivel de <code class="text-indigo-700 font-mono">TenantId</code>. Imposibilidad matemática de cruce de datos entre clínicas.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-user-lock"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-slate-900 text-base mb-2">RGPD &amp; Seudonimización ENS</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Tokens seudonimizados para muestras analíticas, blind index para búsquedas de DNI cifrado y llamadas en sala de espera mediante ticket alfanumérico.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- DIAPOSITIVA 05: PLANES MODULARES MICRO-SAAS                               -->
+    <!-- ========================================================================= -->
+    <section id="slide-5" class="py-20 tech-grid-bg scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="slide-pill mb-3">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>DIAPOSITIVA 05 &bull; LICENCIAMIENTO MODULAR TRANSPARENTE</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-3">
+                    Planes Adaptados a la Dimensión de Cada Centro
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Sin costes por puesto adicional ni servidores locales en la clínica. Activa nuevos módulos en 1 clic a medida que crece tu centro.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Plan 1: VeriLab LIS -->
+                <div class="pres-card rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">Módulo Laboratorio</span>
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mt-4 mb-2">VeriLab LIS</h3>
+                        <p class="text-xs text-slate-500 mb-6">Para laboratorios de análisis clínicos y centros de extracción periféricos.</p>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="font-display font-extrabold text-4xl text-slate-900">79 €</span>
+                            <span class="text-sm text-slate-500">/ mes por centro</span>
+                        </div>
+                        <ul class="space-y-3 text-xs text-slate-600 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-600"></i>Catálogo precargado de 6.622 pruebas</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-600"></i>Cálculo de tubos y etiquetas Barcode</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-600"></i>Modo Foco F10 de validación rápida</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-600"></i>Informes PDF vectoriales con QR</li>
+                        </ul>
+                    </div>
+                    <a href="demo-app.html?module=worklist&tenant=inlab" target="_blank"
+                       class="w-full py-3 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 font-bold text-sm text-center transition">
+                        Probar Demo VeriLab LIS &nearr;
+                    </a>
+                </div>
+
+                <!-- Plan 2: VeriSuite Full OS -->
+                <div class="pres-card rounded-3xl p-8 flex flex-col justify-between relative" style="border: 2px solid #05B292; box-shadow: 0 25px 50px -12px rgba(5, 178, 146, 0.18);">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-veri-teal text-white font-bold text-xs shadow-sm">
+                        SUITE COMPLETA &bull; RECOMENDADO
+                    </div>
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Clínica + LIS + Longevidad</span>
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mt-4 mb-2">VeriSuite Full OS</h3>
+                        <p class="text-xs text-slate-500 mb-6">Para clínicas privadas, centros de longevidad, fertilidad y policlínicas con laboratorio.</p>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="font-display font-extrabold text-4xl text-slate-900">149 €</span>
+                            <span class="text-sm text-slate-500">/ mes por centro</span>
+                        </div>
+                        <ul class="space-y-3 text-xs text-slate-700 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-veri-teal"></i><strong>Todo lo incluido en VeriLab LIS</strong></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-veri-teal"></i>Agenda Inteligente Multi-Box y Salas</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-veri-teal"></i>Consulta HCE, e-Receta CSV y Telemedicina</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-veri-teal"></i>Facturación TPV, Aseguradoras y Copagos</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-veri-teal"></i>Tótem Check-In, TV Espera y Portal Longevidad</li>
+                        </ul>
+                    </div>
+                    <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank"
+                       class="w-full py-3 rounded-xl btn-primary-clinical font-bold text-sm text-center">
+                        Probar Demo Suite Completa &nearr;
+                    </a>
+                </div>
+
+                <!-- Plan 3: VeriVet Suite -->
+                <div class="pres-card rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Salud Animal</span>
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mt-4 mb-2">VeriVet Suite</h3>
+                        <p class="text-xs text-slate-500 mb-6">Para hospitales y clínicas veterinarias con laboratorio propio e historia por mascota.</p>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="font-display font-extrabold text-4xl text-slate-900">119 €</span>
+                            <span class="text-sm text-slate-500">/ mes por centro</span>
+                        </div>
+                        <ul class="space-y-3 text-xs text-slate-600 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i>Gestión Tutor / Propietario (1:N Mascotas)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i>Ficha con Especie, Raza, Microchip y Peso</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i>Rangos analíticos por especie animal</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i>Agenda Veterinaria + Avisos SMS al Tutor</li>
+                        </ul>
+                    </div>
+                    <a href="demo-app.html?module=patients&tenant=vet" target="_blank"
+                       class="w-full py-3 rounded-xl bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-200 font-bold text-sm text-center transition">
+                        Probar Demo Veterinaria &nearr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA EJECUTIVO CLARO -->
+    <footer class="py-10 bg-white border-t border-slate-200 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-veri-teal flex items-center justify-center text-white font-bold shadow-sm">
+                    <i class="fa-solid fa-flask-vial"></i>
+                </div>
+                <span class="font-display font-bold text-slate-900">VeriSuite Cloud Platform</span>
+                <span>&copy; 2026 &bull; Arquitectura SaaS Clínica y de Laboratorio</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="font-mono text-[11px] text-slate-400">ISO 15189 &bull; 21 CFR Part 11 &bull; RD 1718/2010</span>
+                <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank" class="text-veri-tealDark font-bold hover:underline">
+                    Abrir Aplicación Demo &nearr;
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function togglePresentationFullscreen() {
+            const btnText = document.getElementById("presFullscreenText");
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+                if (btnText) btnText.textContent = "Salir Proyector";
+            } else {
+                document.exitFullscreen().catch(() => {});
+                if (btnText) btnText.textContent = "Modo Proyector";
+            }
+        }
+    </script>
+</body>
+</html>
