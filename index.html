@@ -140,18 +140,17 @@
                         </span>
                     </div>
                     <p class="text-[11px] text-slate-500 font-medium hidden sm:block">
-                        Clinical EHR &bull; Laboratory LIS &bull; Longevity &bull; Veterinary OS
+                        Clínicas Privadas &bull; Laboratorios &bull; Longevidad &bull; Veterinaria
                     </p>
                 </div>
             </a>
 
             <!-- Índice de Diapositivas de la Presentación -->
             <nav class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1.5 rounded-full border border-slate-200/80 text-xs font-semibold text-slate-600">
-                <a href="#slide-1" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">01. Visión</a>
-                <a href="#showcases" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">02. Recorrido Visual</a>
-                <a href="#slide-2" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">03. 12 Módulos</a>
-                <a href="#slide-4" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">04. Normativa</a>
-                <a href="#slide-5" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">05. Planes</a>
+                <a href="#verticales" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">Sectores</a>
+                <a href="#showcases" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">Flujo clínico</a>
+                <a href="#slide-4" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">Seguridad y normativa</a>
+                <a href="#slide-5" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">Planes</a>
             </nav>
 
             <!-- Botones de Acción Directa -->
@@ -162,7 +161,7 @@
                 </button>
                 <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank"
                    class="btn-primary-clinical font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl flex items-center gap-2">
-                    <span>Abrir App Demo</span>
+                    <span>Probar demo interactiva</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                 </a>
             </div>
@@ -175,51 +174,68 @@
     <section id="slide-1" class="relative pt-32 pb-20 lg:pt-36 lg:pb-24 tech-grid-bg border-b border-slate-200 scroll-mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <!-- Cabecera Técnica de Diapositiva -->
+            <!-- Cabecera de Diapositiva -->
             <div class="flex justify-center mb-6">
                 <div class="slide-pill shadow-sm">
                     <span class="w-2 h-2 rounded-full bg-veri-teal animate-pulse"></span>
-                    <span>DIAPOSITIVA 01 &bull; PLATAFORMA CLÍNICA &amp; DIAGNÓSTICA MULTI-TENANT</span>
+                    <span>CLÍNICAS PRIVADAS &bull; LABORATORIOS &bull; MEDICINA PREVENTIVA &bull; VETERINARIA</span>
                 </div>
             </div>
 
             <!-- Titular Ejecutivo -->
             <div class="text-center max-w-4xl mx-auto">
                 <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 leading-[1.12] mb-6">
-                    Precisión Diagnóstica y Gestión Clínica <br class="hidden sm:inline" />
-                    <span class="gradient-heading">en una Sola Arquitectura Modular</span>
+                    Tu clínica y tu laboratorio, <br class="hidden sm:inline" />
+                    <span class="gradient-heading">por fin en un mismo lugar.</span>
                 </h1>
                 <p class="text-slate-600 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed mb-8">
-                    Diseñado sobre <strong class="text-slate-900">.NET 8 Clean Architecture</strong> para unificar <strong class="text-slate-900">Agenda Inteligente Multi-Box</strong>, <strong class="text-slate-900">Historia Clínica Electrónica (HCE)</strong>, <strong class="text-slate-900">Receta Oficial RD 1718/2010</strong>, <strong class="text-slate-900">Facturación TPV/Mutuas</strong> y un <strong class="text-slate-900">Laboratorio LIS de 6.622 determinaciones</strong>.
+                    Gestiona citas, historias clínicas, recetas oficiales y resultados de laboratorio desde una única pantalla. Rápido, sin errores y listo para que tus pacientes reciban sus informes al instante en el móvil.
                 </p>
 
-                <!-- Banda de Métricas Técnicas de Confianza -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto mb-12">
-                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3 px-4 shadow-sm">
+                <!-- Botones CTA del Hero -->
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+                    <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank"
+                       class="btn-primary-clinical font-bold text-sm sm:text-base px-6 py-3 rounded-xl inline-flex items-center gap-2">
+                        <span>Probar demo interactiva</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                    <a href="#slide-5"
+                       class="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-sm sm:text-base shadow-sm inline-flex items-center gap-2 transition">
+                        <span>Ver planes y precios</span>
+                        <i class="fa-solid fa-arrow-down text-xs text-veri-teal"></i>
+                    </a>
+                </div>
+
+                <!-- Banda de Métricas de Confianza -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto mb-12">
+                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3.5 px-4 shadow-sm">
                         <div class="font-display font-extrabold text-2xl text-veri-tealDark font-mono">6.622</div>
-                        <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Pruebas en Catálogo LIS</div>
+                        <div class="text-[11px] font-medium text-slate-600 mt-1">Pruebas analíticas listas para usar desde el primer día</div>
                     </div>
-                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3 px-4 shadow-sm">
-                        <div class="font-display font-extrabold text-2xl text-blue-600 font-mono">12 Módulos</div>
-                        <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Activables por Feature-Flag</div>
+                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3.5 px-4 shadow-sm">
+                        <div class="font-display font-extrabold text-2xl text-blue-600 font-mono">12 módulos</div>
+                        <div class="text-[11px] font-medium text-slate-600 mt-1">Activa solo lo que necesites y paga únicamente por ello</div>
                     </div>
-                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3 px-4 shadow-sm">
+                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3.5 px-4 shadow-sm">
                         <div class="font-display font-extrabold text-2xl text-slate-900 font-mono">ISO 15189</div>
-                        <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">&amp; 21 CFR Part 11 Audit</div>
+                        <div class="text-[11px] font-medium text-slate-600 mt-1">Trazabilidad total y seguridad médica garantizada por ley</div>
                     </div>
-                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3 px-4 shadow-sm">
-                        <div class="font-display font-extrabold text-2xl text-amber-600 font-mono">3 Sectores</div>
-                        <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Clínica &bull; LIS &bull; Veterinaria</div>
+                    <div class="bg-white/90 border border-slate-200/90 rounded-2xl py-3.5 px-4 shadow-sm">
+                        <div class="font-display font-extrabold text-2xl text-amber-600 font-mono">3 sectores</div>
+                        <div class="text-[11px] font-medium text-slate-600 mt-1">Adaptado a tu centro: Clínica, Laboratorio o Veterinaria</div>
                     </div>
                 </div>
             </div>
 
             <!-- LAS 3 VERTICALES DE NEGOCIO (TARJETAS CLARAS CON ACCESO EXTERNO A LA DEMO) -->
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-6">
-                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500">
-                        <i class="fa-solid fa-desktop text-veri-teal mr-1.5"></i> Selecciona el entorno para lanzar la demostración interactiva en ventana dedicada
+            <div id="verticales" class="max-w-6xl mx-auto scroll-mt-24">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-veri-tealDark block mb-2">
+                        3 VERTICALES
                     </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+                        Elige tu entorno de trabajo.
+                    </h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -230,22 +246,25 @@
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                    Clínica + LIS + Longevidad
+                                    Clínica + Lab + Longevidad
                                 </span>
                                 <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-veri-teal text-xl group-hover:bg-veri-teal group-hover:text-white transition-colors">
                                     <i class="fa-solid fa-user-doctor"></i>
                                 </div>
                             </div>
                             <h3 class="font-display font-bold text-xl text-slate-900 mb-2 group-hover:text-veri-tealDark transition-colors">
-                                1. Clínicas Privadas &amp; Longevidad
+                                Clínicas Privadas y Longevidad
                             </h3>
+                            <p class="text-slate-900 font-semibold text-sm mb-2">
+                                Ofrece una experiencia digital a la altura de tus tratamientos.
+                            </p>
                             <p class="text-slate-600 text-sm leading-relaxed mb-5">
-                                Entorno <strong class="text-slate-900">Centro Madrid (Dra. Carmen López)</strong>. Incluye Agenda Multi-Box, Estación HCE, e-Receta Oficial con QR, Firma de Consentimientos en Tablet, TPV/Mutuas y Portal de Edad Biológica.
+                                Centraliza citas, historias clínicas, analíticas visuales y consentimientos firmados en tablet. Tus pacientes reciben sus resultados en el móvil con clave de seguridad.
                             </p>
                             <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Agenda Multi-Box</span>
-                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">e-Receta RD 1718/2010</span>
-                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Portal Longevidad</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Agenda por Salas</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Receta Médica Oficial</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Portal Paciente</span>
                             </div>
                         </div>
                         <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-veri-tealDark">
@@ -261,26 +280,29 @@
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                                    Solo Laboratorio (6.622 Tests)
+                                    Laboratorio (6.622 Pruebas)
                                 </span>
                                 <div class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
                                     <i class="fa-solid fa-flask-vial"></i>
                                 </div>
                             </div>
                             <h3 class="font-display font-bold text-xl text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
-                                2. Laboratorio de Análisis (LIS)
+                                Laboratorios de Análisis
                             </h3>
+                            <p class="text-slate-900 font-semibold text-sm mb-2">
+                                Velocidad de hoja de cálculo con rigor clínico.
+                            </p>
                             <p class="text-slate-600 text-sm leading-relaxed mb-5">
-                                Entorno <strong class="text-slate-900">InLab Diagnóstico Central (Dr. Jordi Prat)</strong>. Incluye Worklist de muestras, Recepción Ágil F10 con cálculo automático de tubos, validación en Modo Foco y Informes QuestPDF.
+                                Registra peticiones en segundos, imprime etiquetas QR, valida resultados con alertas automáticas fuera de rango y genera informes PDF impecables con tu marca.
                             </p>
                             <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Trazabilidad Barcode</span>
-                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Modo Foco F10</span>
-                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Doble Firma ISO</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Etiquetas QR</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Modo Foco Rápido</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Informes PDF</span>
                             </div>
                         </div>
                         <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-blue-600">
-                            <span>Abrir Demo Laboratorio LIS</span>
+                            <span>Abrir Demo Laboratorio</span>
                             <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
                         </div>
                     </a>
@@ -292,26 +314,29 @@
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                                    Relación Tutor 1:N Mascotas
+                                    Un Dueño, Varias Mascotas
                                 </span>
                                 <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 text-xl group-hover:bg-amber-600 group-hover:text-white transition-colors">
                                     <i class="fa-solid fa-paw"></i>
                                 </div>
                             </div>
                             <h3 class="font-display font-bold text-xl text-slate-900 mb-2 group-hover:text-amber-700 transition-colors">
-                                3. Hospitales &amp; Clínicas Veterinarias
+                                Clínicas Veterinarias
                             </h3>
+                            <p class="text-slate-900 font-semibold text-sm mb-2">
+                                Pensado para la realidad de tu consulta: un dueño, varias mascotas.
+                            </p>
                             <p class="text-slate-600 text-sm leading-relaxed mb-5">
-                                Entorno <strong class="text-slate-900">Hosp. Veterinario San Antón (Dr. Mendoza)</strong>. Jerarquía Propietario/Tutor con múltiples animales (Perro, Gato, Caballo), microchip, peso y rangos analíticos por especie.
+                                Gestiona fichas por animal, rangos analíticos según especie, recetas ajustadas por peso e historial completo de pruebas e imágenes.
                             </p>
                             <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Tutor 1:N Animales</span>
-                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Rangos por Especie</span>
-                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Avisos SMS al Tutor</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Fichas por Especie</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Recetas por Peso</span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Avisos al Tutor</span>
                             </div>
                         </div>
                         <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-amber-700">
-                            <span>Abrir Demo Suite Veterinaria</span>
+                            <span>Abrir Demo Veterinaria</span>
                             <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
                         </div>
                     </a>
@@ -359,20 +384,37 @@
                         </li>
                     </ul>
 
-                    <div class="pt-2 flex flex-wrap gap-3">
-                        <a href="demo-app.html?module=order-entry&tenant=inlab" target="_blank" class="btn-primary-clinical px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
-                            <span>Probar Recepción y Tubos (F10)</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                        </a>
-                        <a href="demo-app.html?module=results&tenant=inlab" target="_blank" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold inline-flex items-center gap-2 transition">
-                            <span>Abrir Modo Foco</span>
-                        </a>
+                    <div class="pt-2 space-y-2.5">
+                        <div class="flex flex-wrap gap-3">
+                            <a href="demo-app.html?module=order-entry&tenant=inlab" target="_blank" class="btn-primary-clinical px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                                <span>Probar Recepción y Tubos</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                            <a href="demo-app.html?module=results&tenant=inlab" target="_blank" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold inline-flex items-center gap-2 transition shadow-sm">
+                                <span>Abrir Modo Foco en vivo</span>
+                            </a>
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            Imprime etiquetas QR para cada tubo con un clic y evita cualquier confusión de muestras.
+                        </p>
                     </div>
                 </div>
 
                 <!-- Visual Mockup Compuesto (Monitor Desktop + Tablet Superpuesta) -->
                 <div class="lg:col-span-7 relative">
                     <div class="relative rounded-3xl bg-gradient-to-br from-slate-100 via-emerald-50/40 to-blue-50/60 p-6 sm:p-8 border border-slate-200 shadow-inner">
+                        <!-- Barra de Pestañas Superiores de la Demo Interactiva -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                                <span class="px-3 py-1 rounded-full bg-veri-teal text-white shadow-sm">Entrada rápida de resultados</span>
+                                <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank" class="px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200 hover:text-veri-tealDark transition">Agenda de citas y salas</a>
+                                <a href="demo-app.html?module=consultation&tenant=madrid" target="_blank" class="px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200 hover:text-veri-tealDark transition">Receta médica oficial</a>
+                                <a href="demo-app.html?module=portal&tenant=madrid" target="_blank" class="px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200 hover:text-veri-tealDark transition">Informes para el paciente</a>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-veri-tealDark">
+                                PRUÉBALO AHORA: HAZ CLIC EN LOS VALORES
+                            </span>
+                        </div>
                         <!-- Monitor Desktop Simulado -->
                         <div class="rounded-2xl bg-white border border-slate-300 shadow-2xl overflow-hidden">
                             <div class="bg-slate-900 px-4 py-2 flex items-center justify-between">
@@ -557,7 +599,7 @@
                         <span>Estación Clínica &amp; Prescripción</span>
                     </div>
                     <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
-                        Historia Clínica HCE, e-Receta RD 1718/2010 &amp; Firma en Tablet
+                        Historia Clínica Digital, Receta Oficial &amp; Firma en Tablet
                     </h2>
                     <p class="text-slate-600 text-base leading-relaxed">
                         Todo lo que el facultativo necesita dentro del consultorio para atender sin papeles, prescribir con validez legal y recabar consentimientos firmados.
@@ -566,25 +608,25 @@
                     <ul class="space-y-3.5 text-sm text-slate-700">
                         <li class="flex items-start gap-3">
                             <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
-                            <span><strong class="text-slate-900">Curso Clínico SOAP &amp; Biometría:</strong> Plantillas rápidas por especialidad, constantes vitales y cálculo de IMC en tiempo real.</span>
+                            <span><strong class="text-slate-900">Curso Clínico &amp; Biometría:</strong> Plantillas rápidas por especialidad, constantes vitales y cálculo de IMC en tiempo real.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
-                            <span><strong class="text-slate-900">Receta Médica Privada Oficial:</strong> Cumple Real Decreto 1718/2010 con código NICA, firma colegiada y Código Seguro CSV + QR.</span>
+                            <span><strong class="text-slate-900">Receta Médica Privada Oficial:</strong> Emisión oficial con identificación del centro, firma colegiada y código QR verificable.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
-                            <span><strong class="text-slate-900">Consentimientos Firmados en Pantalla:</strong> Trazo manuscrito en tablet o ratón sellado criptográficamente con hash SHA-256.</span>
+                            <span><strong class="text-slate-900">Consentimientos Firmados en Pantalla:</strong> Trazo manuscrito en tablet o ratón con sello digital de integridad y fecha.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="w-6 h-6 rounded-full bg-veri-teal text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-check"></i></span>
-                            <span><strong class="text-slate-900">Telemedicina WebRTC Integrada:</strong> Videoconsulta cifrada punto a punto y envío de enlace directo por WhatsApp.</span>
+                            <span><strong class="text-slate-900">Telemedicina Integrada:</strong> Videoconsulta privada cifrada y envío de enlace directo al paciente por WhatsApp.</span>
                         </li>
                     </ul>
 
                     <div class="pt-2">
                         <a href="demo-app.html?module=consultation&tenant=madrid" target="_blank" class="btn-primary-clinical px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
-                            <span>Probar Consulta, e-Receta y Firma</span>
+                            <span>Probar Consulta, Receta y Firma</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                         </a>
                     </div>
@@ -597,7 +639,7 @@
                         <div class="rounded-2xl bg-white border-2 border-slate-800 shadow-2xl p-5">
                             <div class="flex items-start justify-between border-b border-slate-200 pb-3 mb-3">
                                 <div>
-                                    <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">RECETA MÉDICA PRIVADA OFICIAL &bull; RD 1718/2010</span>
+                                    <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">RECETA MÉDICA PRIVADA OFICIAL</span>
                                     <h4 class="font-display font-bold text-base text-slate-900 mt-1">VeriSuite Madrid Longevity Center</h4>
                                     <div class="text-[10px] text-slate-500 font-mono">NICA: 28004918 &bull; Dra. Carmen López (Col. 28/491820)</div>
                                 </div>
@@ -773,9 +815,9 @@
                             </div>
                             <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/clinic/consultation</span>
                         </div>
-                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-emerald-700 transition-colors">2. Estación Médica HCE &amp; e-Receta</h3>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-emerald-700 transition-colors">2. Estación Médica &amp; Receta Oficial</h3>
                         <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                            Curso clínico SOAP con plantillas, Constantes Vitales e IMC en vivo, Receta Oficial RD 1718/2010 con QR/CSV, Firma Biométrica en Tablet y Videoconsulta WebRTC.
+                            Curso clínico ágil con plantillas, Constantes Vitales e IMC en vivo, Receta Médica Oficial con QR de verificación, Firma en Tablet y Videoconsulta integrada.
                         </p>
                     </div>
                     <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-700">
@@ -973,9 +1015,9 @@
                             </div>
                             <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">/clinic/settings</span>
                         </div>
-                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-slate-700 transition-colors">12. Ajustes de Centro &amp; Feature-Flags</h3>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2 group-hover:text-slate-700 transition-colors">12. Ajustes de Centro y Módulos</h3>
                         <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                            Configuración de identidad sanitaria NICA y activación/desactivación en caliente de los módulos contratados (Clínica / Laboratorio) con adaptación inmediata del menú.
+                            Configuración de identidad del centro y activación inmediata de los módulos contratados (Clínica / Laboratorio) con adaptación automática del menú.
                         </p>
                     </div>
                     <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-700">
@@ -1065,13 +1107,13 @@
             <div class="text-center max-w-3xl mx-auto mb-14">
                 <div class="slide-pill mb-3">
                     <i class="fa-solid fa-shield-halved"></i>
-                    <span>DIAPOSITIVA 04 &bull; INGENIERÍA DE SOFTWARE &amp; CUMPLIMIENTO NORMATIVO</span>
+                    <span>SEGURIDAD MÉDICA &amp; CUMPLIMIENTO NORMATIVO</span>
                 </div>
                 <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-3">
-                    Arquitectura de Confianza para Entornos Médicos Críticos
+                    Seguridad y Trazabilidad para tu Centro Médico
                 </h2>
                 <p class="text-slate-600 text-base">
-                    Diseñado desde el núcleo para superar auditorías de calidad hospitalaria, protección de datos de salud y trazabilidad forense.
+                    Diseñado desde el origen para superar auditorías de calidad sanitaria, proteger los datos de tus pacientes y garantizar el control total de cada acción.
                 </p>
             </div>
 
@@ -1080,9 +1122,9 @@
                     <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-fingerprint"></i>
                     </div>
-                    <h4 class="font-display font-bold text-slate-900 text-base mb-2">21 CFR Part 11 &amp; ISO 15189</h4>
+                    <h4 class="font-display font-bold text-slate-900 text-base mb-2">Auditoría Clínica ISO 15189</h4>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Registro de auditoría inmutable (<em>append-only</em>) de cada creación, modificación, validación técnica o firma facultativa con marca de tiempo UTC.
+                        Registro histórico inalterable de cada creación, modificación, validación técnica o firma médica con fecha y hora exacta.
                     </p>
                 </div>
 
@@ -1090,9 +1132,9 @@
                     <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-prescription-bottle-medical"></i>
                     </div>
-                    <h4 class="font-display font-bold text-slate-900 text-base mb-2">Real Decreto 1718/2010</h4>
+                    <h4 class="font-display font-bold text-slate-900 text-base mb-2">Receta Médica Privada Oficial</h4>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Emisión de Receta Médica Privada Oficial con identificación de facultativo colegiado, código NICA del centro, firma digital y Código Seguro de Verificación (CSV).
+                        Emisión de receta médica oficial con datos del facultativo colegiado, identificación del centro, firma digital y código QR de verificación.
                     </p>
                 </div>
 
@@ -1100,9 +1142,9 @@
                     <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-building-lock"></i>
                     </div>
-                    <h4 class="font-display font-bold text-slate-900 text-base mb-2">Aislamiento Multi-Tenancy</h4>
+                    <h4 class="font-display font-bold text-slate-900 text-base mb-2">Aislamiento Total entre Centros</h4>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Protección por <code class="text-indigo-700 font-mono">Global Query Filters</code> en Entity Framework Core a nivel de <code class="text-indigo-700 font-mono">TenantId</code>. Imposibilidad matemática de cruce de datos entre clínicas.
+                        Cada clínica o laboratorio opera en su propio espacio privado e independiente, garantizando la confidencialidad absoluta de tus pacientes.
                     </p>
                 </div>
 
@@ -1225,7 +1267,7 @@
                 <span>&copy; 2026 &bull; Arquitectura SaaS Clínica y de Laboratorio</span>
             </div>
             <div class="flex items-center gap-4">
-                <span class="font-mono text-[11px] text-slate-400">ISO 15189 &bull; 21 CFR Part 11 &bull; RD 1718/2010</span>
+                <span class="font-mono text-[11px] text-slate-400">ISO 15189 &bull; Seguridad Clínica &bull; RGPD</span>
                 <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank" class="text-veri-tealDark font-bold hover:underline">
                     Abrir Aplicación Demo &nearr;
                 </a>
