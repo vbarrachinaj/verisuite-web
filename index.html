@@ -147,6 +147,7 @@
 
             <!-- Índice de Diapositivas de la Presentación -->
             <nav class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1.5 rounded-full border border-slate-200/80 text-xs font-semibold text-slate-600">
+                <a href="#productos" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">Productos</a>
                 <a href="#verticales" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">Sectores</a>
                 <a href="#showcases" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">Flujo clínico</a>
                 <a href="#slide-4" class="px-3 py-1.5 rounded-full hover:bg-white hover:text-veri-tealDark hover:shadow-sm transition">Seguridad y normativa</a>
@@ -192,29 +193,29 @@
                     Activa cada solución por separado o conéctalas entre sí según tu actividad: desde laboratorio completo con preanalítica y seroteca hasta clínicas privadas, veterinaria, gestor de turnos e integraciones médicas.
                 </p>
 
-                <!-- Productos de la Suite -->
+                <!-- Productos de la Suite (enlaces directos a cada página de producto) -->
                 <div class="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto mb-8">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-800">
+                    <a href="productos/lis.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 shadow-sm text-xs font-semibold text-slate-800 transition">
                         <i class="fa-solid fa-flask-vial text-blue-600"></i> LIS
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-800">
+                    </a>
+                    <a href="productos/clinica-privada.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-veri-teal hover:text-veri-tealDark shadow-sm text-xs font-semibold text-slate-800 transition">
                         <i class="fa-solid fa-user-doctor text-veri-teal"></i> Clínica Privada
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-800">
+                    </a>
+                    <a href="productos/clinicas-veterinarias.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-amber-400 hover:text-amber-700 shadow-sm text-xs font-semibold text-slate-800 transition">
                         <i class="fa-solid fa-paw text-amber-600"></i> Clínicas Veterinarias
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-800">
+                    </a>
+                    <a href="productos/gestor-turnos.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 shadow-sm text-xs font-semibold text-slate-800 transition">
                         <i class="fa-solid fa-calendar-check text-emerald-600"></i> Gestor de Turnos
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-800">
+                    </a>
+                    <a href="productos/preanalitica-seroteca.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-700 shadow-sm text-xs font-semibold text-slate-800 transition">
                         <i class="fa-solid fa-vials text-indigo-600"></i> Preanalítica
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-800">
+                    </a>
+                    <a href="productos/preanalitica-seroteca.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-purple-400 hover:text-purple-700 shadow-sm text-xs font-semibold text-slate-800 transition">
                         <i class="fa-solid fa-cubes-stacked text-purple-600"></i> Seroteca
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-800">
+                    </a>
+                    <a href="productos/integraciones-hl7.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-sky-400 hover:text-sky-700 shadow-sm text-xs font-semibold text-slate-800 transition">
                         <i class="fa-solid fa-network-wired text-sky-600"></i> Integraciones HL7/FHIR
-                    </span>
+                    </a>
                 </div>
 
                 <!-- Botones CTA del Hero -->
@@ -365,6 +366,133 @@
                             <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
                         </div>
                     </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECCIÓN DE PRODUCTOS ESPECIALIZADOS CON PÁGINAS DEDICADAS                 -->
+    <!-- ========================================================================= -->
+    <section id="productos" class="py-20 bg-slate-50 border-b border-slate-200 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-veri-tealDark block mb-2">ECOSISTEMA MODULAR VERISUITE</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-3">
+                    Descubre cada producto en detalle
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Contrata un único producto para resolver una necesidad concreta o combina varios módulos compartiendo pacientes, citas y resultados en tiempo real.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Producto 1: LIS -->
+                <div class="pres-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <img src="images/landing/mod-lis.jpg" alt="VeriSuite LIS" class="w-full h-44 object-cover border-b border-slate-100" />
+                        <div class="p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Laboratorio Clínico</span>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mt-1 mb-2">VeriSuite LIS</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                6.622 pruebas listas para usar, validación rápida en Modo Foco con alertas automáticas e informes PDF con código QR.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <a href="productos/lis.html" class="text-xs font-bold text-blue-600 hover:underline">Ver ficha del producto &rarr;</a>
+                        <a href="demo-app.html?module=worklist&tenant=inlab" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100">Demo &nearr;</a>
+                    </div>
+                </div>
+
+                <!-- Producto 2: Clínica Privada -->
+                <div class="pres-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <img src="images/landing/mod-clinica.jpg" alt="VeriSuite Clínica Privada" class="w-full h-44 object-cover border-b border-slate-100" />
+                        <div class="p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-veri-tealDark">Clínicas &amp; Longevidad</span>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mt-1 mb-2">Clínica Privada</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                Historia clínica digital, receta médica oficial, consentimientos firmados en tablet, facturación con mutuas y portal del paciente.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <a href="productos/clinica-privada.html" class="text-xs font-bold text-veri-tealDark hover:underline">Ver ficha del producto &rarr;</a>
+                        <a href="demo-app.html?module=consultation&tenant=madrid" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold hover:bg-emerald-100">Demo &nearr;</a>
+                    </div>
+                </div>
+
+                <!-- Producto 3: Gestor de Turnos -->
+                <div class="pres-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <img src="images/landing/mod-turnos-vet.jpg" alt="VeriSuite Gestor de Turnos" class="w-full h-44 object-cover border-b border-slate-100" />
+                        <div class="p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Agenda, Salas &amp; Recepción</span>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mt-1 mb-2">Gestor de Turnos</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                Agenda multi-profesional por cabinas y boxes, horarios por trabajador, tótem de auto check-in y monitor TV en sala de espera.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <a href="productos/gestor-turnos.html" class="text-xs font-bold text-emerald-700 hover:underline">Ver ficha del producto &rarr;</a>
+                        <a href="demo-app.html?module=agenda&tenant=madrid" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold hover:bg-emerald-100">Demo &nearr;</a>
+                    </div>
+                </div>
+
+                <!-- Producto 4: Clínicas Veterinarias -->
+                <div class="pres-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <img src="images/landing/hero-suite.jpg" alt="VeriSuite Clínicas Veterinarias" class="w-full h-44 object-cover border-b border-slate-100" />
+                        <div class="p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Salud Animal</span>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mt-1 mb-2">Clínicas Veterinarias</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                Tutores con múltiples mascotas, rangos analíticos por especie, recetas por peso y avisos automáticos al propietario.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <a href="productos/clinicas-veterinarias.html" class="text-xs font-bold text-amber-700 hover:underline">Ver ficha del producto &rarr;</a>
+                        <a href="demo-app.html?module=patients&tenant=vet" target="_blank" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold hover:bg-amber-100">Demo &nearr;</a>
+                    </div>
+                </div>
+
+                <!-- Producto 5: Preanalítica & Seroteca -->
+                <div class="pres-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-cubes-stacked"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Control de Muestras</span>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mt-1 mb-2">Preanalítica &amp; Seroteca</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Cálculo automático de tubos, etiquetas QR por contenedor, registro de incidencias preanalíticas y archivo exacto en gradillas de seroteca.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <a href="productos/preanalitica-seroteca.html" class="text-xs font-bold text-indigo-600 hover:underline">Ver ficha del producto &rarr;</a>
+                        <a href="demo-app.html?module=order-entry&tenant=inlab" target="_blank" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold hover:bg-indigo-100">Demo &nearr;</a>
+                    </div>
+                </div>
+
+                <!-- Producto 6: Integraciones HL7/FHIR -->
+                <div class="pres-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Conectividad Sanitaria</span>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mt-1 mb-2">Integraciones HL7 / FHIR</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Conexión bidireccional con autoanalizadores de laboratorio, sistemas HIS hospitalarios y derivaciones a laboratorios externos.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <a href="productos/integraciones-hl7.html" class="text-xs font-bold text-sky-600 hover:underline">Ver ficha del producto &rarr;</a>
+                        <a href="demo-app.html?module=worklist&tenant=inlab" target="_blank" class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold hover:bg-sky-100">Demo &nearr;</a>
+                    </div>
                 </div>
             </div>
         </div>
